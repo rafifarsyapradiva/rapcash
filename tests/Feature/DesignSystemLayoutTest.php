@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
+use App\Models\Transaction;
 use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -80,10 +83,10 @@ class DesignSystemLayoutTest extends TestCase
     public function test_operational_lists_render_mobile_stacked_rows_and_desktop_tables_when_populated(): void
     {
         $user = User::factory()->create(['currency' => 'IDR']);
-        $wallet = \App\Models\Wallet::factory()->for($user)->create(['name' => 'Tunai', 'balance' => 500000]);
-        $category = \App\Models\Category::factory()->for($user)->expense()->create(['name' => 'Makan']);
+        $wallet = Wallet::factory()->for($user)->create(['name' => 'Tunai', 'balance' => 500000]);
+        $category = Category::factory()->for($user)->expense()->create(['name' => 'Makan']);
 
-        \App\Models\Transaction::factory()->for($user)->expense()->create([
+        Transaction::factory()->for($user)->expense()->create([
             'wallet_id' => $wallet->id,
             'category_id' => $category->id,
             'amount' => 45000,

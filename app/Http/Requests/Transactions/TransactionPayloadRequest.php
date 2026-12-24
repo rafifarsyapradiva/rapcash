@@ -93,7 +93,7 @@ abstract class TransactionPayloadRequest extends FormRequest
                 $categoryId = $this->integer('category_id');
                 $category = Category::query()->find($categoryId);
 
-                if ($category && $category->type->value !== $type) {
+                if ($category && ($this->user()?->can('view', $category) ?? false) && $category->type->value !== $type) {
                     $validator->errors()->add(
                         'category_id',
                         'Kategori yang dipilih tidak sesuai dengan tipe transaksi.'

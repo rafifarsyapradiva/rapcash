@@ -1,7 +1,28 @@
-import * as THREE from 'three';
+import {
+    ACESFilmicToneMapping,
+    CanvasTexture,
+    Clock,
+    CylinderGeometry,
+    DirectionalLight,
+    ExtrudeGeometry,
+    Group,
+    HemisphereLight,
+    MathUtils,
+    Mesh,
+    MeshBasicMaterial,
+    MeshPhysicalMaterial,
+    MeshStandardMaterial,
+    PerspectiveCamera,
+    PlaneGeometry,
+    SRGBColorSpace,
+    Scene,
+    Shape,
+    TorusGeometry,
+    WebGLRenderer,
+} from 'three';
 
 function createRoundedRectShape(width, height, radius) {
-    const shape = new THREE.Shape();
+    const shape = new Shape();
     const x = -width / 2;
     const y = -height / 2;
 
@@ -101,8 +122,8 @@ function createCardFaceTexture() {
         ctx.fillText(pill.label, pill.x + 22, 414);
     });
 
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
+    const texture = new CanvasTexture(canvas);
+    texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = 4;
 
     return texture;
@@ -117,11 +138,11 @@ export function mountHeroWalletCard(container) {
     const width = container.clientWidth || 440;
     const height = container.clientHeight || 360;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(0, 0.1, 6.4);
 
-    const renderer = new THREE.WebGLRenderer({
+    const renderer = new WebGLRenderer({
         canvas,
         alpha: true,
         antialias: true,
@@ -129,27 +150,27 @@ export function mountHeroWalletCard(container) {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
 
     // Lighting
-    const hemiLight = new THREE.HemisphereLight(0xecfdf5, 0x064e3b, 1.35);
+    const hemiLight = new HemisphereLight(0xecfdf5, 0x064e3b, 1.35);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const keyLight = new DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(3.5, 4.5, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x34d399, 1.6);
+    const rimLight = new DirectionalLight(0x34d399, 1.6);
     rimLight.position.set(-4, -2.5, 3);
     scene.add(rimLight);
 
-    const rootGroup = new THREE.Group();
+    const rootGroup = new Group();
     scene.add(rootGroup);
 
     // Lightweight glass wallet card body
     const cardShape = createRoundedRectShape(3.5, 2.2, 0.24);
-    const cardGeometry = new THREE.ExtrudeGeometry(cardShape, {
+    const cardGeometry = new ExtrudeGeometry(cardShape, {
         depth: 0.12,
         bevelEnabled: true,
         bevelSegments: 2,
@@ -160,7 +181,7 @@ export function mountHeroWalletCard(container) {
     });
     cardGeometry.center();
 
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
+    const glassMaterial = new MeshPhysicalMaterial({
         color: 0xd1fae5,
         roughness: 0.14,
         metalness: 0.08,
@@ -173,7 +194,7 @@ export function mountHeroWalletCard(container) {
         ior: 1.45,
     });
 
-    const cardMesh = new THREE.Mesh(cardGeometry, glassMaterial);
+    const cardMesh = new Mesh(cardGeometry, glassMaterial);
     rootGroup.add(cardMesh);
 
     // Crisp face overlay plane
@@ -183,36 +204,36 @@ export function mountHeroWalletCard(container) {
     let faceMaterial = null;
 
     if (faceTexture) {
-        faceGeometry = new THREE.PlaneGeometry(3.4, 2.12);
-        faceMaterial = new THREE.MeshBasicMaterial({
+        faceGeometry = new PlaneGeometry(3.4, 2.12);
+        faceMaterial = new MeshBasicMaterial({
             map: faceTexture,
             transparent: true,
             depthWrite: false,
         });
-        faceMesh = new THREE.Mesh(faceGeometry, faceMaterial);
+        faceMesh = new Mesh(faceGeometry, faceMaterial);
         faceMesh.position.z = 0.098;
         rootGroup.add(faceMesh);
     }
 
     // Floating emerald accents (low poly)
-    const coinGeometry = new THREE.CylinderGeometry(0.28, 0.28, 0.06, 24);
-    const coinMaterial = new THREE.MeshStandardMaterial({
+    const coinGeometry = new CylinderGeometry(0.28, 0.28, 0.06, 24);
+    const coinMaterial = new MeshStandardMaterial({
         color: 0x10b981,
         metalness: 0.35,
         roughness: 0.22,
     });
-    const coinMesh = new THREE.Mesh(coinGeometry, coinMaterial);
+    const coinMesh = new Mesh(coinGeometry, coinMaterial);
     coinMesh.position.set(1.75, 1.05, -0.45);
     coinMesh.rotation.set(Math.PI * 0.38, 0.2, 0.35);
     rootGroup.add(coinMesh);
 
-    const ringGeometry = new THREE.TorusGeometry(0.32, 0.055, 10, 28);
-    const ringMaterial = new THREE.MeshStandardMaterial({
+    const ringGeometry = new TorusGeometry(0.32, 0.055, 10, 28);
+    const ringMaterial = new MeshStandardMaterial({
         color: 0x38bdf8,
         metalness: 0.25,
         roughness: 0.25,
     });
-    const ringMesh = new THREE.Mesh(ringGeometry, ringMaterial);
+    const ringMesh = new Mesh(ringGeometry, ringMaterial);
     ringMesh.position.set(-1.72, -0.92, -0.4);
     ringMesh.rotation.set(0.55, 0.3, 0);
     rootGroup.add(ringMesh);
@@ -231,8 +252,8 @@ export function mountHeroWalletCard(container) {
         const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
 
-        targetRotY = THREE.MathUtils.clamp(nx * 0.32, -0.35, 0.35);
-        targetRotX = THREE.MathUtils.clamp(-ny * 0.22, -0.25, 0.25);
+        targetRotY = MathUtils.clamp(nx * 0.32, -0.35, 0.35);
+        targetRotX = MathUtils.clamp(-ny * 0.22, -0.25, 0.25);
     };
 
     const handlePointerLeave = () => {
@@ -265,7 +286,7 @@ export function mountHeroWalletCard(container) {
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    const clock = new THREE.Clock();
+    const clock = new Clock();
 
     const animate = () => {
         if (!isVisible) {

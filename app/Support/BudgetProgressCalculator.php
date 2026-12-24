@@ -8,7 +8,6 @@ use App\Models\Transaction;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 
 class BudgetProgressCalculator
 {

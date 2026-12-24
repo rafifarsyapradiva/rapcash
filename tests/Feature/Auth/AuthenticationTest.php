@@ -3,7 +3,9 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -20,6 +22,7 @@ class AuthenticationTest extends TestCase
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();
+        $initialSessionId = session()->getId();
 
         $response = $this->post('/login', [
             'email' => $user->email,
@@ -27,6 +30,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
+        $this->assertNotSame($initialSessionId, session()->getId());
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
@@ -40,6 +44,29 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertGuest();
+    }
+
+    public function test_login_is_rate_limited_after_five_failed_attempts(): void
+    {
+        Event::fake([Lockout::class]);
+
+        $user = User::factory()->create();
+
+        foreach (range(1, 5) as $attempt) {
+            $this->from('/login')->post('/login', [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ])->assertSessionHasErrors(['email']);
+        }
+
+        $response = $this->from('/login')->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertSessionHasErrors(['email']);
+        $this->assertGuest();
+        Event::assertDispatched(Lockout::class);
     }
 
     public function test_users_can_logout(): void

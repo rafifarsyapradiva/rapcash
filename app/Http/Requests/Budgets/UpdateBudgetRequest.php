@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Budgets;
 
+use App\Models\Budget;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -19,7 +20,10 @@ class UpdateBudgetRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        $budget = $this->route('budget');
+
+        return $budget instanceof Budget
+            && ($this->user()?->can('update', $budget) ?? false);
     }
 
     /**

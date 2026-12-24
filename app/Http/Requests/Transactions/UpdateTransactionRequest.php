@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Transactions;
 
+use App\Models\Transaction;
+
 class UpdateTransactionRequest extends TransactionPayloadRequest
 {
     /**
@@ -10,4 +12,15 @@ class UpdateTransactionRequest extends TransactionPayloadRequest
      * @var string
      */
     protected $errorBag = 'transactionUpdate';
+
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        $transaction = $this->route('transaction');
+
+        return $transaction instanceof Transaction
+            && ($this->user()?->can('update', $transaction) ?? false);
+    }
 }

@@ -66,6 +66,7 @@ class StoreBudgetRequest extends FormRequest
 
                 if (! $validCategory) {
                     $validator->errors()->add('category_id', 'Pilih kategori pengeluaran yang valid.');
+
                     return;
                 }
 

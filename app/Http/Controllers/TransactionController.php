@@ -318,7 +318,8 @@ class TransactionController extends Controller
             is_string($redirectTo)
             && str_starts_with($redirectTo, '/')
             && ! str_starts_with($redirectTo, '//')
-            && ! Str::contains($redirectTo, ["\r", "\n"])
+            && ! str_starts_with($redirectTo, '/\\')
+            && ! Str::contains($redirectTo, ["\r", "\n", '\\'])
         ) {
             return $redirectTo;
         }

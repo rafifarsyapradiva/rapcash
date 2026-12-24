@@ -132,8 +132,10 @@ class BudgetController extends Controller
     {
         Gate::authorize('delete', $budget);
 
-        $month = (int) $request->input('month', $budget->month);
-        $year = (int) $request->input('year', $budget->year);
+        [$month, $year] = $this->resolvePeriod(
+            $request->input('month', $budget->month),
+            $request->input('year', $budget->year)
+        );
 
         $budget->delete();
 
