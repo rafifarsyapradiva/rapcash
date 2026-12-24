@@ -1,6 +1,6 @@
 <nav x-data="{ open: false }" class="sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8">
-    <div class="glass-surface mx-auto max-w-6xl rounded-2xl px-4 sm:px-6">
-        <div class="flex h-16 justify-between">
+    <div :class="open ? 'rounded-3xl sm:rounded-full' : 'rounded-full'" class="glass-surface mx-auto max-w-6xl px-4 transition-all sm:px-5">
+        <div class="flex h-14 justify-between">
             <div class="flex items-center gap-6">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                     <x-application-logo class="h-9 w-9 rounded-xl shadow-emerald-soft" />
@@ -9,28 +9,28 @@
                     </span>
                 </a>
 
-                <div class="hidden items-center gap-2 sm:flex">
+                <div class="hidden items-center gap-1.5 sm:flex">
                     <a
                         href="{{ route('dashboard') }}"
-                        class="rounded-xl px-3.5 py-2 text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'text-emerald-900/75 hover:bg-emerald-500/10 dark:text-emerald-100/75' }}"
+                        class="rounded-full px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'text-emerald-900/75 hover:bg-emerald-950/5 dark:text-emerald-100/75 dark:hover:bg-white/5' }}"
                     >
                         Dashboard
                     </a>
                     <a
                         href="{{ route('profile.edit') }}"
-                        class="rounded-xl px-3.5 py-2 text-sm font-medium transition {{ request()->routeIs('profile.edit') ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'text-emerald-900/75 hover:bg-emerald-500/10 dark:text-emerald-100/75' }}"
+                        class="rounded-full px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('profile.edit') ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'text-emerald-900/75 hover:bg-emerald-950/5 dark:text-emerald-100/75 dark:hover:bg-white/5' }}"
                     >
                         Profil
                     </a>
                 </div>
             </div>
 
-            <div class="hidden items-center gap-3 sm:flex">
+            <div class="hidden items-center gap-2.5 sm:flex">
                 <button
                     type="button"
                     @click="$store.theme.toggle()"
                     :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-                    class="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-xl text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                    class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition hover:-translate-y-0.5 hover:border-emerald-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                 >
                     <svg x-show="!$store.theme.dark" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
@@ -43,11 +43,11 @@
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button type="button" class="glass-pill inline-flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-emerald-950 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-50">
+                        <button type="button" class="glass-pill inline-flex items-center gap-2 rounded-full py-1 pl-1.5 pr-3 text-sm font-medium text-emerald-950 transition hover:-translate-y-0.5 hover:border-emerald-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-50">
                             @if (Auth::user()->avatarUrl())
-                                <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}" class="h-7 w-7 rounded-lg object-cover" />
+                                <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}" class="h-7 w-7 rounded-full object-cover" />
                             @else
-                                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 text-xs font-bold text-white">
+                                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-xs font-bold text-white">
                                     {{ Auth::user()->initials() }}
                                 </span>
                             @endif

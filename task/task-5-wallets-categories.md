@@ -8,7 +8,7 @@
 
 ## Checklist Pengerjaan
 - [ ] Buat `WalletController`, Form Request validation, dan `WalletPolicy` (otorisasi milik user).
-- [ ] Bangun UI daftar dompet (Tunai, Bank, E-Wallet) dengan kartu Liquid Glass dan saldo masing-masing.
+- [ ] Bangun UI daftar dompet (Tunai, Bank, E-Wallet) dengan kartu minimalis Material You & tombol aksi Liquid Glass melayang.
 - [ ] Implementasikan fitur Transfer Antar Dompet (mengurangi saldo dompet asal, menambah saldo dompet tujuan secara atomik menggunakan `DB::transaction`).
 - [ ] Buat `CategoryController`, Form Request validation, dan `CategoryPolicy`.
 - [ ] Bangun UI manajemen kategori dengan pilihan ikon visual dan warna.

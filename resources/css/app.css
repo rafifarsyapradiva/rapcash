@@ -22,64 +22,73 @@
 }
 
 @layer components {
-    .mesh-canvas {
-        background-color: #F3F8F5;
-        background-image:
-            radial-gradient(at 12% 14%, rgba(167, 243, 208, 0.62) 0px, transparent 52%),
-            radial-gradient(at 88% 12%, rgba(224, 242, 254, 0.72) 0px, transparent 48%),
-            radial-gradient(at 78% 84%, rgba(209, 250, 229, 0.52) 0px, transparent 50%);
+    /* Clean minimalist solid canvas (no gradient blobs) */
+    .app-canvas {
+        background-color: #F6FAF7;
     }
 
-    .dark .mesh-canvas {
+    .dark .app-canvas {
         background-color: #091410;
-        background-image:
-            radial-gradient(at 14% 16%, rgba(16, 185, 129, 0.18) 0px, transparent 52%),
-            radial-gradient(at 86% 14%, rgba(14, 165, 233, 0.11) 0px, transparent 48%),
-            radial-gradient(at 75% 88%, rgba(5, 150, 105, 0.14) 0px, transparent 50%);
     }
 
+    /* Floating iOS 26/27 Liquid Glass bar & controls with natural optical blur */
     .glass-surface {
         background-color: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.65);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 20px 44px -20px rgba(6, 78, 59, 0.16), 0 4px 14px -4px rgba(15, 41, 30, 0.06);
+        border: 1px solid rgba(6, 78, 59, 0.08);
+        backdrop-filter: blur(22px) saturate(165%);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        box-shadow: 0 10px 30px -14px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .dark .glass-surface {
-        background-color: rgba(16, 36, 28, 0.66);
+        background-color: rgba(16, 36, 28, 0.68);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
+    /* Minimalist Material You rounded card */
     .glass-card {
-        background-color: rgba(255, 255, 255, 0.76);
-        border: 1px solid rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 20px 44px -20px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        background-color: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(6, 78, 59, 0.08);
+        box-shadow: 0 12px 32px -18px rgba(6, 78, 59, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .dark .glass-card {
-        background-color: rgba(16, 36, 28, 0.62);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        background-color: rgba(15, 32, 25, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
+    /* Floating blurred glass button / pill */
     .glass-pill {
-        background-color: rgba(255, 255, 255, 0.68);
-        border: 1px solid rgba(16, 185, 129, 0.18);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background-color: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(6, 78, 59, 0.11);
+        backdrop-filter: blur(18px) saturate(165%);
+        -webkit-backdrop-filter: blur(18px) saturate(165%);
+        box-shadow: 0 6px 18px -8px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .dark .glass-pill {
-        background-color: rgba(16, 36, 28, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: rgba(20, 44, 35, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Floating Emerald Liquid Glass primary action */
+    .btn-glass-primary {
+        background-color: rgba(16, 185, 129, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-glass-primary:hover {
+        background-color: rgba(5, 150, 105, 0.96);
     }
 
     .glass-input {
-        @apply w-full rounded-xl border border-emerald-900/15 bg-white/85 px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-900/45 shadow-sm transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 dark:border-white/15 dark:bg-emerald-950/60 dark:text-emerald-50 dark:placeholder:text-emerald-200/45 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/85 dark:focus:ring-emerald-400/25;
+        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-900/40 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-200/40 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
     }
 
     .tabular-nums-money {
@@ -91,11 +100,5 @@
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    .motion-float,
-    .motion-pulse {
-        animation: none !important;
-        transition: none !important;
     }
 }

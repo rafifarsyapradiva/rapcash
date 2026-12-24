@@ -9,7 +9,7 @@
 
 ## 1. Ringkasan Produk (Product Overview)
 
-RapCash adalah aplikasi web pencatat keuangan harian (pemasukan dan pengeluaran) yang dirancang agar mudah digunakan oleh siapa saja tanpa perlu paham istilah akuntansi yang rumit. Dengan tampilan visual modern yang menggabungkan kehangatan **Material You** dan estetika translusen **Liquid Glass**, RapCash bertujuan membuat aktivitas mencatat uang terasa ringan, rapi, dan menyenangkan.
+RapCash adalah aplikasi web pencatat keuangan harian (pemasukan dan pengeluaran) yang dirancang agar mudah digunakan oleh siapa saja tanpa perlu paham istilah akuntansi yang rumit. Dengan tampilan visual modern yang menggabungkan kehangatan **Material You**, estetika **Liquid Glass (iOS 26/27)** pada kontrol melayang ber-blur natural, dan kejelasan gaya **Minimalis**, RapCash bertujuan membuat aktivitas mencatat uang terasa ringan, rapi, dan menyenangkan.
 
 ### Tujuan MVP
 - Memungkinkan pengguna mencatat pemasukan dan pengeluaran dalam hitungan detik (< 10 detik per transaksi).
@@ -34,20 +34,21 @@ RapCash adalah aplikasi web pencatat keuangan harian (pemasukan dan pengeluaran)
 
 ## 3. Sistem Desain (Design System)
 
-### 3.1. Konsep Visual: Material You × Liquid Glass
-- **Material You (Ekspresif & Ramah):** Sudut membulat besar (`rounded-2xl` hingga `rounded-3xl`), tonal surface yang lembut, tombol Floating Action Button (FAB) yang jelas untuk tambah transaksi, dan hierarki informasi yang lega.
-- **Liquid Glass (Referensi iOS 26/27):** Permukaan kartu semi-transparan dengan efek buram latar belakang (`backdrop-filter: blur(20px)`), garis tepi tipis mengilap (*specular highlight* `1px solid rgba(255,255,255,0.35)`), dan kedalaman berlapis di atas latar belakang gradien halus (*mesh gradient*).
+### 3.1. Konsep Visual: Material You × Liquid Glass (iOS 26/27) × Minimalis
+- **Minimalis (Clean Canvas & Hierarki Tenang):** Latar belakang kanvas solid yang bersih tanpa *mesh gradient* atau *blob* dekoratif, *whitespace* yang lega, pemisah tipis `1px`, dan fokus penuh pada keterbacaan angka serta aksi inti.
+- **Material You (Ekspresif & Ramah):** Sudut membulat besar (`rounded-2xl` hingga `rounded-3xl`, serta tombol kapsul `rounded-full`), *tonal surface* yang lembut, tombol Floating Action Button (FAB) yang jelas untuk tambah transaksi, dan hierarki informasi yang nyaman dipindai.
+- **Liquid Glass (Referensi iOS 26/27 — Tombol Melayang & Blur Natural):** Kontrol melayang (*floating navbar*, tombol CTA kapsul, *pill switcher*, FAB, modal, dan kartu fokus) memakai efek buram optik natural (`backdrop-filter: blur(20px) saturate(165%)`), pantulan tepi tipis (*specular highlight* `1px solid rgba(255,255,255,0.6)`), dan elevasi lembut saat konten bergulir di baliknya.
 
 ### 3.2. Rekomendasi Palet Warna (Tema Hijau Modern)
-Tema hijau dipilih karena melambangkan pertumbuhan finansial, ketenangan, dan kepercayaan. Kombinasi Emerald Green (segar & modern) dengan Mint/Sage Tonal (lembut ala Material You):
+Tema hijau dipilih karena melambangkan pertumbuhan finansial, ketenangan, dan kepercayaan. Kombinasi Emerald Green (segar & modern) dengan Mint/Sage Tonal (lembut ala Material You) di atas kanvas minimalis:
 
-- **Primary (Aksi Utama & Brand):** `#10B981` (Emerald 500) — Tombol utama, aksen aktif, ikon pemasukan.
+- **Primary (Aksi Utama & Brand):** `#10B981` (Emerald 500) — Tombol utama melayang, aksen aktif, ikon pemasukan.
 - **Primary Hover / Deep:** `#059669` (Emerald 600) — State hover dan penekanan teks.
 - **Primary Container (Material You Tonal):** `#D1FAE5` (Emerald 100) — Latar belakang badge, pill kategori aktif.
-- **Background Canvas (Light Mode):** `#F3F8F5` (Soft Mint Tint) dengan aksen mesh gradient tipis `#A7F3D0` dan `#E0F2FE`.
-- **Liquid Glass Surface (Light):** `rgba(255, 255, 255, 0.65)` dengan border `rgba(255, 255, 255, 0.5)`.
-- **Background Canvas (Dark Mode):** `#091410` (Deep Forest Charcoal).
-- **Liquid Glass Surface (Dark):** `rgba(16, 36, 28, 0.55)` dengan border `rgba(255, 255, 255, 0.12)`.
+- **Background Canvas (Light Mode):** `#F6FAF7` (Clean Soft Mint-White solid tanpa gradien/blob dekoratif).
+- **Liquid Glass Floating Surface (Light):** `rgba(255, 255, 255, 0.72)` dengan `backdrop-filter: blur(20px) saturate(165%)`, border `rgba(255, 255, 255, 0.65)`, dan ring tipis `rgba(6, 78, 59, 0.08)`.
+- **Background Canvas (Dark Mode):** `#091410` (Deep Forest Charcoal solid bersih).
+- **Liquid Glass Floating Surface (Dark):** `rgba(16, 36, 28, 0.68)` dengan `backdrop-filter: blur(20px) saturate(165%)` dan border `rgba(255, 255, 255, 0.12)`.
 
 **Semantic Colors:**
 - **Pemasukan (Income):** `#10B981` (Hijau Emerald)
@@ -56,12 +57,10 @@ Tema hijau dipilih karena melambangkan pertumbuhan finansial, ketenangan, dan ke
 - **Transfer Antar Dompet:** `#0EA5E9` (Sky 500)
 
 ### 3.3. Rekomendasi Tipografi (Font Pairing)
-Kombinasi 3 gaya font (dari Google Fonts) untuk menarik perhatian sekaligus menjaga keterbacaan angka keuangan:
+Kombinasi tipografi (dari Google Fonts) untuk menjaga karakter modern sekaligus keterbacaan angka keuangan:
 
-- **Heading & Display:** **Plus Jakarta Sans** (Weight: 600, 700, 800)  
-  *Alasan:* Modern, geometris tapi tetap ramah, sangat populer di produk fintech/startup Indonesia dan cocok dengan estetika Liquid Glass.
-- **Body & UI Controls:** **Inter** (Weight: 400, 500, 600)  
-  *Alasan:* Sangat bersih dan mudah dibaca di layar kecil (HP) untuk daftar transaksi dan label form.
+- **Heading, Display, Body & UI Controls:** **Plus Jakarta Sans** (Weight: 400, 500, 600, 700, 800)  
+  *Alasan:* Modern, geometris tapi tetap ramah, sangat bersih di layar kecil (HP), populer di produk fintech/startup Indonesia, dan cocok dengan estetika Liquid Glass.
 - **Angka & Nominal Uang:** **JetBrains Mono** atau kelas Tailwind `tabular-nums` pada Plus Jakarta Sans  
   *Alasan:* Memastikan lebar setiap digit angka sama sehingga daftar nominal (`Rp 50.000`, `Rp 1.250.000`) sejajar rapi secara vertikal.
 

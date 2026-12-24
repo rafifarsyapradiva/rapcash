@@ -40,7 +40,7 @@ function createCardFaceTexture() {
 
     // Top-left brand mark
     ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
-    ctx.font = '700 32px "Plus Jakarta Sans", Inter, sans-serif';
+    ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('RapCash', 54, 78);
 
     // Top-right pill badge
@@ -53,7 +53,7 @@ function createCardFaceTexture() {
     ctx.stroke();
 
     ctx.fillStyle = 'rgba(5, 150, 105, 0.98)';
-    ctx.font = '600 20px Inter, sans-serif';
+    ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('Dompet Aktif', 578, 72);
 
     // Metallic chip accent
@@ -71,7 +71,7 @@ function createCardFaceTexture() {
 
     // Balance caption
     ctx.fillStyle = 'rgba(6, 78, 59, 0.72)';
-    ctx.font = '500 22px Inter, sans-serif';
+    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('Total Saldo Gabungan', 54, 260);
 
     // Balance amount
@@ -97,7 +97,7 @@ function createCardFaceTexture() {
         ctx.stroke();
 
         ctx.fillStyle = 'rgba(6, 78, 59, 0.9)';
-        ctx.font = '600 19px Inter, sans-serif';
+        ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
         ctx.fillText(pill.label, pill.x + 22, 414);
     });
 

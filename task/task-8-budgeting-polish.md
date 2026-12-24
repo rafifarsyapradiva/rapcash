@@ -8,6 +8,6 @@
 
 ## Checklist Pengerjaan
 - [ ] Implementasikan fitur Anggaran Bulanan (`BudgetController`, UI progress bar & peringatan warna Amber `#F59E0B` saat mendekati/melebihi limit).
-- [ ] Aktifkan toggle Dark Mode (`#091410` Deep Forest Charcoal + Liquid Glass Dark) yang persisten.
+- [ ] Aktifkan toggle Dark Mode (`#091410` Deep Forest Charcoal solid minimalis + kontrol Liquid Glass Dark) yang persisten.
 - [ ] Poles micro-interactions, transisi tab, dan empty states di seluruh halaman.
 - [ ] Lakukan audit UI/UX menggunakan `web-design-guidelines` (kontras warna, aksesibilitas keyboard, responsivitas mobile-first).
