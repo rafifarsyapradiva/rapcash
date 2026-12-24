@@ -20,4 +20,4 @@
   - Hindari pola klise *centered hero -> baris logo abu-abu -> 3 kartu fitur simetris -> zig-zag 50/50 -> CTA gradien*, serta pertahankan komposisi asimetris yang terarah.
   - Hilangkan pola *card soup* (kartu bersarang ganda di dalam kartu) dan ganti pemisah daftar/baris yang berlebihan dengan `border-t`/`border-b`, `divide-y`, atau variasi permukaan tonal Material You yang tipis.
   - Pastikan konsistensi sistem radius Material You (`rounded-2xl`–`rounded-3xl` untuk kontainer/kartu utama, `rounded-xl` untuk input/ikon, `rounded-full` untuk kapsul/dock/FAB) serta bebas aksen ungu/indigo neon atau efek *glassmorphism* dekoratif di luar kontrol melayang RapCash.
-- [ ] Verifikasi tampilan responsif pada viewport desktop lebar dan mobile kecil (`360px`–`390px`) agar tidak sesak atau overflow horizontal, lalu jalankan `npm run build` tanpa error.
+- [x] Verifikasi tampilan responsif pada viewport desktop lebar dan mobile kecil (`360px`–`390px`) agar tidak sesak atau overflow horizontal, lalu jalankan `npm run build` tanpa error.

@@ -62,7 +62,7 @@
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
             <!-- Hero Kartu Saldo Utama -->
             <section class="glass-card rounded-3xl p-6 sm:p-8" aria-labelledby="dashboard-total-balance-heading">
-                <div class="flex flex-wrap items-start justify-between gap-6">
+                <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2.5">
                             <h2 id="dashboard-total-balance-heading" class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
@@ -123,7 +123,7 @@
                         @endif
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex shrink-0 flex-wrap items-center gap-2.5">
                         <a
                             href="{{ route('wallets.index') }}"
                             class="tonal-pill inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
