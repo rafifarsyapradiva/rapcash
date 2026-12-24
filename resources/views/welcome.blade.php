@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#F6FAF7">
-        <meta name="description" content="RapCash — Catat pemasukan, pengeluaran, dan transfer antar dompet dalam hitungan detik dengan tampilan modern yang rapi dan ringan.">
+        <meta name="description" content="RapCash membantu mencatat pemasukan, pengeluaran, dan transfer antar dompet dengan tampilan yang rapi dan ringan.">
 
-        <title>{{ config('app.name', 'RapCash') }} — Catat Keuangan Harian dalam Hitungan Detik</title>
+        <title>{{ config('app.name', 'RapCash') }} - Pencatat Keuangan Harian</title>
 
         <x-font-assets />
         <x-theme-init />
@@ -84,7 +84,7 @@
                     </h1>
 
                     <p class="mt-5 max-w-lg text-base leading-relaxed text-emerald-950/70 sm:text-lg dark:text-emerald-100/75">
-                        RapCash membantu siapa saja memantau pemasukan, pengeluaran, dan transfer antar dompet secara instan tanpa istilah akuntansi yang rumit.
+                        RapCash membantu siapa saja memantau pemasukan, pengeluaran, dan transfer antar dompet tanpa istilah akuntansi yang rumit.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -93,7 +93,7 @@
                                 href="{{ route('dashboard') }}"
                                 class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                             >
-                                <span>Masuk ke Dashboard</span>
+                                <span>Buka Dashboard</span>
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                                 </svg>
@@ -321,10 +321,10 @@
                 <div class="glass-card flex flex-col items-start justify-between gap-6 rounded-3xl p-7 sm:flex-row sm:items-center sm:p-10">
                     <div class="max-w-xl">
                         <h2 class="font-display text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl dark:text-emerald-50">
-                            Siap merapikan catatan uang hari ini?
+                            Mulai rapikan catatan keuangan harian Anda.
                         </h2>
                         <p class="mt-2 text-sm leading-relaxed text-emerald-950/70 sm:text-base dark:text-emerald-100/75">
-                            Buat akun dalam sekejap — dompet Tunai dan 13 kategori dasar langsung tersedia otomatis.
+                            Buat akun baru dalam satu langkah. Dompet Tunai dan 13 kategori dasar langsung tersedia otomatis.
                         </p>
                     </div>
 

@@ -122,15 +122,15 @@
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div class="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
                     <p>
-                        Alamat email kamu belum terverifikasi.
+                        Alamat email Anda belum terverifikasi.
                         <button form="send-verification" class="font-semibold underline hover:text-amber-700 dark:hover:text-amber-100">
-                            Klik di sini untuk mengirim ulang tautan verifikasi.
+                            Kirim ulang tautan verifikasi.
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
                         <p class="mt-1.5 font-medium text-emerald-700 dark:text-emerald-300">
-                            Tautan verifikasi baru telah dikirim ke alamat email kamu.
+                            Tautan verifikasi baru telah dikirim ke alamat email Anda.
                         </p>
                     @endif
                 </div>
@@ -143,7 +143,7 @@
             <select id="currency" name="currency" class="glass-input mt-1.5 block w-full font-sans">
                 @foreach ($currencyOptions as $code => $label)
                     <option value="{{ $code }}" @selected(old('currency', $user->currency ?? 'IDR') === $code)>
-                        {{ $code }} — {{ $label }}
+                        {{ $code }} - {{ $label }}
                     </option>
                 @endforeach
             </select>

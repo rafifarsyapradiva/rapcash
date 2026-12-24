@@ -4,7 +4,7 @@
             Buat Akun RapCash
         </h1>
         <p class="mt-1.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
-            Dompet Tunai dan 13 kategori dasar langsung disiapkan otomatis saat kamu mendaftar.
+            Dompet Tunai dan 13 kategori dasar langsung disiapkan otomatis saat Anda mendaftar.
         </p>
     </div>
 
@@ -103,14 +103,14 @@
         </div>
 
         <x-primary-button class="w-full py-3">
-            Daftar Sekarang
+            Buat Akun
         </x-primary-button>
     </form>
 
     <p class="mt-6 border-t border-emerald-900/10 pt-5 text-center text-sm text-emerald-950/75 dark:border-white/10 dark:text-emerald-100/75">
         Sudah punya akun?
         <a href="{{ route('login') }}" class="font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200">
-            Masuk di sini
+            Masuk
         </a>
     </p>
 </x-guest-layout>

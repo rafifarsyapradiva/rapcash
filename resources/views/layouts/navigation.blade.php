@@ -117,7 +117,7 @@
                     <button
                         type="button"
                         x-data
-                        @click="$store.toast.info('Menu {{ $item['label'] }} akan aktif setelah modul terkait dibuat.', 'Segera Hadir')"
+                        @click="$store.toast.info('Menu {{ $item['label'] }} belum tersedia.', 'Informasi')"
                         class="flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left text-sm font-medium text-emerald-950/55 transition hover:bg-emerald-950/[0.04] hover:text-emerald-950/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/50 dark:hover:bg-white/[0.04] dark:hover:text-emerald-100/80"
                     >
                         <span class="flex items-center gap-3">

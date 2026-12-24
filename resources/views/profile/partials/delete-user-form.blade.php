@@ -25,7 +25,7 @@
             </h2>
 
             <p class="mt-2 text-sm text-emerald-950/75 dark:text-emerald-100/75">
-                Masukkan kata sandi kamu untuk mengonfirmasi penghapusan akun secara permanen.
+                Masukkan kata sandi Anda untuk mengonfirmasi penghapusan akun secara permanen.
             </p>
 
             <div class="mt-5">

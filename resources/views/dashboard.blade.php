@@ -25,7 +25,7 @@
     $yesterdayStr = now()->subDay()->toDateString();
 @endphp
 
-<x-app-layout title="Beranda Keuangan — RapCash">
+<x-app-layout title="Beranda Keuangan - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -46,7 +46,7 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
                 </svg>
-                <span>Catat Cepat</span>
+                <span>Catat Transaksi</span>
             </button>
         </div>
     </x-slot>
@@ -487,7 +487,7 @@
                                     : ($tx->category?->icon ?: 'tag');
                                 $primaryTitle = $tx->note
                                     ?: ($isTransfer ? 'Transfer Antar Dompet' : ($tx->category?->name ?? 'Tanpa Kategori'));
-                                $amountPrefix = $isTransfer ? '⇄ ' : ($isIncome ? '+' : '-');
+                                $amountPrefix = $isTransfer ? '' : ($isIncome ? '+' : '-');
                                 $amountColorClass = $isTransfer
                                     ? 'text-sky-600 dark:text-sky-400'
                                     : ($isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
@@ -501,7 +501,7 @@
                                 };
 
                                 $walletLabel = $isTransfer
-                                    ? ($tx->wallet?->name ?? 'Dompet Dihapus').' → '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
+                                    ? ($tx->wallet?->name ?? 'Dompet Dihapus').' ke '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
                                     : ($tx->wallet?->name ?? 'Dompet Dihapus');
 
                                 $txPayload = [
@@ -574,7 +574,7 @@
                                         <button
                                             type="button"
                                             @click="$dispatch('open-transaction-edit', @js($txPayload))"
-                                            aria-label="Edit transaksi {{ $primaryTitle }}"
+                                            aria-label="Ubah transaksi {{ $primaryTitle }}"
                                             class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                         >
                                             Ubah

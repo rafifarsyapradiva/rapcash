@@ -12,7 +12,7 @@
     $overallProgressWidth = min(100.0, max(0.0, $summary['overallPercentage']));
 @endphp
 
-<x-app-layout title="Anggaran Bulanan — RapCash">
+<x-app-layout title="Anggaran Bulanan - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -215,7 +215,7 @@
                             </h2>
                             <p class="mt-0.5 text-xs leading-relaxed text-amber-900/90 sm:text-sm dark:text-amber-100/85">
                                 @if ($summary['exceededCount'] > 0 && $summary['warningCount'] > 0)
-                                    {{ $summary['exceededCount'] }} kategori telah melebihi batas bulanan dan {{ $summary['warningCount'] }} kategori mendekati batas (≥80%).
+                                    {{ $summary['exceededCount'] }} kategori telah melebihi batas bulanan dan {{ $summary['warningCount'] }} kategori mendekati batas (80% atau lebih).
                                 @elseif ($summary['exceededCount'] > 0)
                                     {{ $summary['exceededCount'] }} kategori telah melebihi batas anggaran {{ $periodLabel }}. Pertimbangkan untuk meninjau pengeluaran kategori terkait.
                                 @else

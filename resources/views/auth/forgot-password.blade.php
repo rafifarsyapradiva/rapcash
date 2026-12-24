@@ -4,7 +4,7 @@
             Lupa Kata Sandi
         </h1>
         <p class="mt-1.5 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
-            Masukkan alamat email yang terdaftar dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi kamu.
+            Masukkan alamat email yang terdaftar dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.
         </p>
     </div>
 

@@ -32,7 +32,7 @@
     $netCashflow = $summary['income'] - $summary['expense'];
 @endphp
 
-<x-app-layout title="Riwayat Transaksi — RapCash">
+<x-app-layout title="Riwayat Transaksi - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -99,7 +99,7 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-emerald-900/70 sm:text-sm dark:text-emerald-100/75">
-                            Selisih Bersih ({{ $summary['count'] }} item)
+                            Selisih Bersih ({{ $summary['count'] }} transaksi)
                         </span>
                         <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300" aria-hidden="true">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -130,7 +130,7 @@
                                 name="search"
                                 type="search"
                                 value="{{ $filters['search'] }}"
-                                placeholder="Cari catatan transaksi (misal: kopi, gaji)…"
+                                placeholder="Cari catatan transaksi (misal: kopi, gaji)"
                                 class="glass-input pl-10"
                             />
                         </div>
@@ -295,7 +295,10 @@
                                 @click="$dispatch('open-modal', 'quick-add-transaction')"
                                 class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
-                                + Catat Transaksi Pertama
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                                </svg>
+                                <span>Catat Transaksi Pertama</span>
                             </button>
                         </div>
                     @endif
@@ -306,8 +309,8 @@
                         @php
                             $dateObj = \Illuminate\Support\Carbon::parse($dateKey);
                             $dateLabel = match ($dateKey) {
-                                $todayStr => 'Hari Ini — '.$dateObj->translatedFormat('d M Y'),
-                                $yesterdayStr => 'Kemarin — '.$dateObj->translatedFormat('d M Y'),
+                                $todayStr => 'Hari Ini, '.$dateObj->translatedFormat('d M Y'),
+                                $yesterdayStr => 'Kemarin, '.$dateObj->translatedFormat('d M Y'),
                                 default => $dateObj->translatedFormat('l, d M Y'),
                             };
                         @endphp
@@ -335,7 +338,7 @@
                                             : ($tx->category?->icon ?: 'tag');
                                         $primaryTitle = $tx->note
                                             ?: ($isTransfer ? 'Transfer Antar Dompet' : ($tx->category?->name ?? 'Tanpa Kategori'));
-                                        $amountPrefix = $isTransfer ? '⇄ ' : ($isIncome ? '+' : '-');
+                                        $amountPrefix = $isTransfer ? '' : ($isIncome ? '+' : '-');
                                         $amountColorClass = $isTransfer
                                             ? 'text-sky-600 dark:text-sky-400'
                                             : ($isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
@@ -352,7 +355,7 @@
                                             'note' => $tx->note ?? '',
                                             'summaryTitle' => $primaryTitle,
                                             'walletLabel' => $isTransfer
-                                                ? ($tx->wallet?->name ?? 'Dompet Dihapus').' → '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
+                                                ? ($tx->wallet?->name ?? 'Dompet Dihapus').' ke '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
                                                 : ($tx->wallet?->name ?? 'Dompet Dihapus'),
                                         ];
                                     @endphp
@@ -396,7 +399,7 @@
                                                 <button
                                                     type="button"
                                                     @click="$dispatch('open-transaction-edit', @js($txPayload))"
-                                                    aria-label="Edit transaksi {{ $primaryTitle }}"
+                                                    aria-label="Ubah transaksi {{ $primaryTitle }}"
                                                     class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                                 >
                                                     Ubah

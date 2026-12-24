@@ -3,7 +3,7 @@
     use App\Support\RapCashCatalog;
 @endphp
 
-<x-app-layout title="Manajemen Kategori — RapCash">
+<x-app-layout title="Manajemen Kategori - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -113,7 +113,10 @@
                             @click="$dispatch('open-category-create')"
                             class="glass-pill mt-3 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-emerald-800 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200"
                         >
-                            + Buat Kategori Kustom
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                            </svg>
+                            <span>Tambah Kategori Kustom</span>
                         </button>
                     </div>
                 @else

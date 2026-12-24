@@ -49,7 +49,7 @@
                     Transfer Antar Dompet
                 </h2>
                 <p class="mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/70">
-                    Pindahkan saldo secara atomik tanpa tercatat sebagai pemasukan atau pengeluaran baru.
+                    Pindahkan saldo antar dompet tanpa tercatat sebagai pemasukan atau pengeluaran baru.
                 </p>
             </div>
 
@@ -188,7 +188,7 @@
                 :disabled="sourceId && targetId && sourceId === targetId"
                 class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
-                Kirim Transfer
+                Transfer Saldo
             </button>
         </div>
     </form>

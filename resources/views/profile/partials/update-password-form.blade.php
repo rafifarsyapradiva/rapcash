@@ -5,7 +5,7 @@
         </h2>
 
         <p class="mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
-            Pastikan akun kamu menggunakan kata sandi yang panjang dan unik agar tetap aman.
+            Pastikan akun Anda menggunakan kata sandi yang panjang dan unik agar tetap aman.
         </p>
     </header>
 

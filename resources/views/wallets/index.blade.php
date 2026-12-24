@@ -15,7 +15,7 @@
     ])->values();
 @endphp
 
-<x-app-layout title="Dompet & Sumber Dana — RapCash">
+<x-app-layout title="Dompet & Sumber Dana - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -187,7 +187,10 @@
                             @click="$dispatch('open-wallet-create')"
                             class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
-                            <span>+ Tambah Dompet Pertama</span>
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                            </svg>
+                            <span>Tambah Dompet Pertama</span>
                         </button>
                     </div>
                 </div>
@@ -350,10 +353,12 @@
                                     </span>
 
                                     <div class="min-w-0">
-                                        <p class="truncate text-sm font-semibold text-emerald-950 dark:text-emerald-50">
-                                            {{ $transfer->wallet?->name ?? 'Dompet Dihapus' }}
-                                            <span class="mx-1 text-sky-600 dark:text-sky-400">→</span>
-                                            {{ $transfer->targetWallet?->name ?? 'Dompet Dihapus' }}
+                                        <p class="flex items-center gap-1.5 truncate text-sm font-semibold text-emerald-950 dark:text-emerald-50">
+                                            <span class="truncate">{{ $transfer->wallet?->name ?? 'Dompet Dihapus' }}</span>
+                                            <svg class="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                                            </svg>
+                                            <span class="truncate">{{ $transfer->targetWallet?->name ?? 'Dompet Dihapus' }}</span>
                                         </p>
                                         <p class="truncate text-xs text-emerald-900/65 dark:text-emerald-200/70">
                                             {{ $transfer->transaction_date?->translatedFormat('d M Y') }}

@@ -4,7 +4,7 @@
             Konfirmasi Kata Sandi
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
-            Ini adalah area aman. Masukkan kata sandi kamu untuk melanjutkan.
+            Masukkan kata sandi Anda untuk melanjutkan akses ke halaman ini.
         </p>
     </div>
 

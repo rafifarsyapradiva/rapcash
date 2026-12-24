@@ -4,7 +4,7 @@
             Masuk ke RapCash
         </h1>
         <p class="mt-1.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
-            Catat pemasukan dan pengeluaran harianmu dalam hitungan detik.
+            Catat pemasukan dan pengeluaran harian Anda dalam hitungan detik.
         </p>
     </div>
 

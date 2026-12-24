@@ -4,7 +4,7 @@
             Atur Ulang Kata Sandi
         </h1>
         <p class="mt-1.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
-            Buat kata sandi baru yang kuat untuk mengamankan akun RapCash kamu.
+            Buat kata sandi baru yang kuat untuk mengamankan akun RapCash Anda.
         </p>
     </div>
 
