@@ -1,25 +1,42 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+    <div class="mb-6">
+        <h1 class="font-display text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+            Lupa Kata Sandi
+        </h1>
+        <p class="mt-1.5 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+            Masukkan alamat email yang terdaftar dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi kamu.
+        </p>
     </div>
 
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
         @csrf
 
-        <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-label for="email" value="Email" />
+            <x-text-input
+                id="email"
+                class="mt-1.5 block w-full"
+                type="email"
+                name="email"
+                :value="old('email')"
+                required
+                autofocus
+                placeholder="nama@email.com"
+            />
+            <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full py-3">
+            Kirim Tautan Reset
+        </x-primary-button>
     </form>
+
+    <p class="mt-6 border-t border-emerald-900/10 pt-5 text-center text-sm text-emerald-950/75 dark:border-white/10 dark:text-emerald-100/75">
+        Ingat kata sandi?
+        <a href="{{ route('login') }}" class="font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200">
+            Kembali ke halaman masuk
+        </a>
+    </p>
 </x-guest-layout>

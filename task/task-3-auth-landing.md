@@ -7,8 +7,8 @@
 - Skill: `frontend-ui-engineering`, `impeccable`, `laravel-best-practices`
 
 ## Checklist Pengerjaan
-- [ ] Bangun Landing Page (`welcome.blade.php`) dengan estetika Material You × Liquid Glass.
-- [ ] Implementasikan objek 3D ringan menggunakan Three.js (kartu/dompet kaca 3D interaktif mengikuti kursor) dengan lazy-loading dan fallback statis.
-- [ ] Kustomisasi halaman Register, Login, dan Forgot Password agar sesuai tema Emerald Green & Liquid Glass.
-- [ ] Buat listener/action otomatis untuk men-seed dompet & kategori default saat user baru mendaftar.
-- [ ] Bangun halaman Edit Profil (Nama, Email, Foto Profil, Mata Uang default IDR).
+- [x] Bangun Landing Page (`welcome.blade.php`) dengan estetika Material You × Liquid Glass.
+- [x] Implementasikan objek 3D ringan menggunakan Three.js (kartu/dompet kaca 3D interaktif mengikuti kursor) dengan lazy-loading dan fallback statis.
+- [x] Kustomisasi halaman Register, Login, dan Forgot Password agar sesuai tema Emerald Green & Liquid Glass.
+- [x] Buat listener/action otomatis untuk men-seed dompet & kategori default saat user baru mendaftar.
+- [x] Bangun halaman Edit Profil (Nama, Email, Foto Profil, Mata Uang default IDR).

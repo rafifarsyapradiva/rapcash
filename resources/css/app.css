@@ -1,3 +1,101 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        caret-color: #10B981;
+    }
+
+    body {
+        @apply font-sans text-emerald-950 antialiased selection:bg-emerald-500/20 selection:text-emerald-950 dark:text-emerald-50 dark:selection:bg-emerald-400/25 dark:selection:text-emerald-50;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    .mesh-canvas {
+        background-color: #F3F8F5;
+        background-image:
+            radial-gradient(at 12% 14%, rgba(167, 243, 208, 0.62) 0px, transparent 52%),
+            radial-gradient(at 88% 12%, rgba(224, 242, 254, 0.72) 0px, transparent 48%),
+            radial-gradient(at 78% 84%, rgba(209, 250, 229, 0.52) 0px, transparent 50%);
+    }
+
+    .dark .mesh-canvas {
+        background-color: #091410;
+        background-image:
+            radial-gradient(at 14% 16%, rgba(16, 185, 129, 0.18) 0px, transparent 52%),
+            radial-gradient(at 86% 14%, rgba(14, 165, 233, 0.11) 0px, transparent 48%),
+            radial-gradient(at 75% 88%, rgba(5, 150, 105, 0.14) 0px, transparent 50%);
+    }
+
+    .glass-surface {
+        background-color: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 20px 44px -20px rgba(6, 78, 59, 0.16), 0 4px 14px -4px rgba(15, 41, 30, 0.06);
+    }
+
+    .dark .glass-surface {
+        background-color: rgba(16, 36, 28, 0.66);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card {
+        background-color: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 20px 44px -20px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .dark .glass-card {
+        background-color: rgba(16, 36, 28, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-pill {
+        background-color: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(16, 185, 129, 0.18);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    .dark .glass-pill {
+        background-color: rgba(16, 36, 28, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-input {
+        @apply w-full rounded-xl border border-emerald-900/15 bg-white/85 px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-900/45 shadow-sm transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 dark:border-white/15 dark:bg-emerald-950/60 dark:text-emerald-50 dark:placeholder:text-emerald-200/45 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/85 dark:focus:ring-emerald-400/25;
+    }
+
+    .tabular-nums-money {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .motion-float,
+    .motion-pulse {
+        animation: none !important;
+        transition: none !important;
+    }
+}
