@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Transactions\DeleteTransaction;
+use App\Actions\Transactions\ExportTransactionsCsv;
 use App\Actions\Transactions\RecordTransaction;
 use App\Actions\Transactions\UpdateTransaction;
 use App\Enums\TransactionType;
@@ -13,14 +14,14 @@ use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Wallet;
 use App\Support\BudgetProgressCalculator;
+use App\Support\TransactionFilter;
 use Carbon\CarbonInterface;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TransactionController extends Controller
 {
@@ -33,38 +34,11 @@ class TransactionController extends Controller
 
         Gate::authorize('viewAny', Transaction::class);
 
-        $filters = $this->extractFilters($request);
+        $filters = TransactionFilter::fromRequest($request);
 
-        $baseQuery = Transaction::query()->where('user_id', $user->id);
-
-        if ($filters['search'] !== '') {
-            $escaped = addcslashes($filters['search'], '%_\\');
-            $baseQuery->where('note', 'like', "%{$escaped}%");
-        }
-
-        if ($filters['type'] !== 'all') {
-            $baseQuery->where('type', $filters['type']);
-        }
-
-        if ($filters['wallet_id'] !== null) {
-            $walletId = $filters['wallet_id'];
-            $baseQuery->where(function (Builder $query) use ($walletId): void {
-                $query->where('wallet_id', $walletId)
-                    ->orWhere('target_wallet_id', $walletId);
-            });
-        }
-
-        if ($filters['category_id'] !== null) {
-            $baseQuery->where('category_id', $filters['category_id']);
-        }
-
-        if ($filters['resolved_from'] !== null) {
-            $baseQuery->whereDate('transaction_date', '>=', $filters['resolved_from']);
-        }
-
-        if ($filters['resolved_to'] !== null) {
-            $baseQuery->whereDate('transaction_date', '<=', $filters['resolved_to']);
-        }
+        $baseQuery = Transaction::query()
+            ->where('user_id', $user->id)
+            ->filter($filters);
 
         $summaryRow = (clone $baseQuery)
             ->selectRaw(
@@ -82,8 +56,7 @@ class TransactionController extends Controller
 
         $transactions = (clone $baseQuery)
             ->with(['wallet', 'targetWallet', 'category'])
-            ->orderByDesc('transaction_date')
-            ->orderByDesc('id')
+            ->orderedForLedger()
             ->paginate(20)
             ->withQueryString();
 
@@ -107,6 +80,7 @@ class TransactionController extends Controller
             'categories' => $categories,
             'transactionTypes' => TransactionType::cases(),
             'filters' => $filters,
+            'exportQuery' => TransactionFilter::toQueryParameters($filters),
             'summary' => [
                 'count' => (int) ($summaryRow->total_count ?? 0),
                 'income' => (float) ($summaryRow->income_total ?? 0),
@@ -114,6 +88,18 @@ class TransactionController extends Controller
                 'transfer' => (float) ($summaryRow->transfer_total ?? 0),
             ],
         ]);
+    }
+
+    /**
+     * Stream filtered transactions for the authenticated user as a CSV download.
+     */
+    public function export(Request $request, ExportTransactionsCsv $exporter): StreamedResponse
+    {
+        Gate::authorize('viewAny', Transaction::class);
+
+        $filters = TransactionFilter::fromRequest($request);
+
+        return $exporter->handle($request->user(), $filters);
     }
 
     /**
@@ -221,95 +207,6 @@ class TransactionController extends Controller
         }
 
         return [$type, $wallet, $targetWallet, $category];
-    }
-
-    /**
-     * Extract and normalize query filters for the transactions index view.
-     *
-     * @return array{
-     *     search: string,
-     *     type: string,
-     *     wallet_id: ?int,
-     *     category_id: ?int,
-     *     date_preset: string,
-     *     date_from: string,
-     *     date_to: string,
-     *     resolved_from: ?string,
-     *     resolved_to: ?string,
-     *     has_active: bool
-     * }
-     */
-    private function extractFilters(Request $request): array
-    {
-        $search = trim((string) $request->query('search', ''));
-        $rawType = (string) $request->query('type', 'all');
-        $allowedTypes = array_map(static fn (TransactionType $case): string => $case->value, TransactionType::cases());
-        $type = in_array($rawType, $allowedTypes, true) ? $rawType : 'all';
-
-        $walletId = $request->filled('wallet_id') && is_numeric($request->query('wallet_id'))
-            ? (int) $request->query('wallet_id')
-            : null;
-        $categoryId = $request->filled('category_id') && is_numeric($request->query('category_id'))
-            ? (int) $request->query('category_id')
-            : null;
-
-        $dateFrom = $this->parseDateOrNull($request->query('date_from'));
-        $dateTo = $this->parseDateOrNull($request->query('date_to'));
-
-        $rawPreset = (string) $request->query('date_preset', '');
-        $allowedPresets = ['all', 'today', 'week', 'month', 'custom'];
-
-        if (in_array($rawPreset, $allowedPresets, true)) {
-            $datePreset = $rawPreset;
-        } elseif ($dateFrom !== null || $dateTo !== null) {
-            $datePreset = 'custom';
-        } else {
-            $datePreset = 'all';
-        }
-
-        [$resolvedFrom, $resolvedTo] = match ($datePreset) {
-            'today' => [now()->toDateString(), now()->toDateString()],
-            'week' => [now()->startOfWeek()->toDateString(), now()->endOfWeek()->toDateString()],
-            'month' => [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()],
-            'custom' => [$dateFrom, $dateTo],
-            default => [null, null],
-        };
-
-        if ($resolvedFrom !== null && $resolvedTo !== null && $resolvedFrom > $resolvedTo) {
-            [$resolvedFrom, $resolvedTo] = [$resolvedTo, $resolvedFrom];
-        }
-
-        $hasActive = $search !== ''
-            || $type !== 'all'
-            || $walletId !== null
-            || $categoryId !== null
-            || $datePreset !== 'all';
-
-        return [
-            'search' => $search,
-            'type' => $type,
-            'wallet_id' => $walletId,
-            'category_id' => $categoryId,
-            'date_preset' => $datePreset,
-            'date_from' => $dateFrom ?? ($datePreset === 'custom' && $resolvedFrom ? $resolvedFrom : ''),
-            'date_to' => $dateTo ?? ($datePreset === 'custom' && $resolvedTo ? $resolvedTo : ''),
-            'resolved_from' => $resolvedFrom,
-            'resolved_to' => $resolvedTo,
-            'has_active' => $hasActive,
-        ];
-    }
-
-    private function parseDateOrNull(mixed $value): ?string
-    {
-        if (! is_string($value) || trim($value) === '') {
-            return null;
-        }
-
-        try {
-            return Carbon::createFromFormat('Y-m-d', trim($value))?->toDateString();
-        } catch (\Throwable) {
-            return null;
-        }
     }
 
     private function resolveRedirectTarget(?string $redirectTo): string

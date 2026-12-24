@@ -17,6 +17,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/transactions/export', [TransactionController::class, 'export'])->name('transactions.export');
     Route::resource('transactions', TransactionController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::post('/wallets/transfer', [WalletController::class, 'transfer'])->name('wallets.transfer');
     Route::resource('wallets', WalletController::class)->only(['index', 'store', 'update', 'destroy']);
