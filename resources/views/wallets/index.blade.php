@@ -19,10 +19,10 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="font-display text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
+                <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Dompet &amp; Sumber Dana
                 </h1>
-                <p class="mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
                     Kelola saldo tunai, rekening bank, dan e-wallet Anda dalam satu tempat.
                 </p>
             </div>
@@ -99,7 +99,7 @@
                                 @click="togglePrivacy()"
                                 :aria-pressed="hideBalances.toString()"
                                 :aria-label="hideBalances ? 'Tampilkan nominal saldo' : 'Sembunyikan nominal saldo'"
-                                class="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/75 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/35 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                             >
                                 <svg x-show="!hideBalances" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
@@ -117,23 +117,23 @@
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+                    <dl class="grid w-full grid-cols-2 gap-4 border-t border-emerald-950/10 pt-4 sm:w-auto sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-emerald-950/10 sm:border-t-0 sm:pt-0 dark:border-white/10 sm:dark:divide-white/10">
                         @foreach ($walletTypes as $walletType)
                             @php
                                 $typeSum = $wallets->where('type', $walletType)->sum(fn ($item) => (float) $item->balance);
                                 $typeCount = $wallets->where('type', $walletType)->count();
                             @endphp
-                            <div class="rounded-2xl border border-emerald-950/10 bg-white/55 px-3.5 py-2.5 dark:border-white/10 dark:bg-emerald-950/40">
-                                <p class="text-[11px] font-medium text-emerald-900/75 dark:text-emerald-200/75">
-                                    {{ $walletType->label() }} ({{ $typeCount }})
-                                </p>
-                                <p class="tabular-nums-money mt-0.5 font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50">
+                            <div class="sm:px-4 sm:first:pl-0 sm:last:pr-0">
+                                <dt class="text-[11px] font-medium text-emerald-900/75 dark:text-emerald-200/75">
+                                    {{ $walletType->label() }} (<span class="tabular-nums-money">{{ $typeCount }}</span>)
+                                </dt>
+                                <dd class="tabular-nums-money mt-0.5 font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50">
                                     <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($typeSum, $currency) }}</span>
                                     <span x-cloak x-show="hideBalances">•••••</span>
-                                </p>
+                                </dd>
                             </div>
                         @endforeach
-                    </div>
+                    </dl>
                 </div>
             </section>
 
@@ -178,7 +178,7 @@
                     <h2 class="mt-4 font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                         Belum ada dompet tercatat
                     </h2>
-                    <p class="mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                    <p class="prose-measure mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
                         Tambahkan sumber dana pertama Anda seperti Tunai, Rekening Bank, atau E-Wallet untuk mulai mengelola saldo.
                     </p>
                     <div class="mt-5">
@@ -250,7 +250,7 @@
                             </div>
 
                             <div class="mt-5 flex items-center justify-between gap-2 border-t border-emerald-950/10 pt-3.5 dark:border-white/10">
-                                <span class="text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                                <span class="tabular-nums-money text-xs text-emerald-900/65 dark:text-emerald-200/70">
                                     {{ $relatedTxCount }} aktivitas
                                 </span>
 
@@ -260,7 +260,7 @@
                                             type="button"
                                             @click="$dispatch('open-wallet-transfer', { sourceId: {{ $wallet->id }} })"
                                             aria-label="Transfer dari {{ $wallet->name }}"
-                                            class="glass-pill inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
+                                            class="tonal-pill inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-sky-700 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
                                         >
                                             <span>Transfer</span>
                                         </button>
@@ -270,7 +270,7 @@
                                         type="button"
                                         @click="$dispatch('open-wallet-edit', @js($walletData))"
                                         aria-label="Ubah dompet {{ $wallet->name }}"
-                                        class="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.86 4.49a2.1 2.1 0 012.97 2.97L7.5 19.79 3 21l1.21-4.5L16.86 4.49z" />
@@ -281,7 +281,7 @@
                                         type="button"
                                         @click="$dispatch('open-wallet-delete', @js($walletData))"
                                         aria-label="Hapus dompet {{ $wallet->name }}"
-                                        class="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 transition hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />
@@ -302,14 +302,14 @@
                     <p class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">
                         Belum ada dompet pada kategori tipe ini
                     </p>
-                    <p class="mt-1 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                    <p class="prose-measure mt-1 text-sm text-emerald-900/75 dark:text-emerald-100/75">
                         Tambahkan dompet baru atau lihat seluruh daftar dompet Anda.
                     </p>
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                         <button
                             type="button"
                             @click="activeType = 'all'"
-                            class="glass-pill inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                            class="tonal-pill inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                         >
                             Tampilkan Semua Dompet
                         </button>
@@ -331,7 +331,7 @@
                         <h2 id="recent-transfers-heading" class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">
                             Riwayat Transfer Antar Dompet Terbaru
                         </h2>
-                        <p class="mt-0.5 text-xs text-emerald-900/70 dark:text-emerald-100/70">
+                        <p class="prose-measure mt-0.5 text-xs text-emerald-900/70 dark:text-emerald-100/70">
                             Transfer memindahkan saldo antar dompet tanpa mengubah total kekayaan atau catatan pengeluaran.
                         </p>
                     </div>
@@ -361,7 +361,7 @@
                                             <span class="truncate">{{ $transfer->targetWallet?->name ?? 'Dompet Dihapus' }}</span>
                                         </p>
                                         <p class="truncate text-xs text-emerald-900/65 dark:text-emerald-200/70">
-                                            {{ $transfer->transaction_date?->translatedFormat('d M Y') }}
+                                            <span class="tabular-nums-money">{{ $transfer->transaction_date?->translatedFormat('d M Y') }}</span>
                                             @if ($transfer->note)
                                                 · {{ $transfer->note }}
                                             @endif

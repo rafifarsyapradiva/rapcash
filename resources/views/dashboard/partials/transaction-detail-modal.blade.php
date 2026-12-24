@@ -25,7 +25,7 @@
         <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                    <h2 id="transaction-detail-modal-title" class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                    <h2 id="transaction-detail-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                         Detail Transaksi
                     </h2>
                     <span
@@ -46,7 +46,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'transaction-detail-modal')"
                 aria-label="Tutup detail transaksi"
-                class="glass-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -70,7 +70,7 @@
         <dl class="mt-4 divide-y divide-emerald-950/10 text-sm dark:divide-white/10">
             <div class="flex items-center justify-between gap-4 py-2.5">
                 <dt class="text-emerald-900/65 dark:text-emerald-200/70">Tanggal</dt>
-                <dd class="font-medium text-emerald-950 dark:text-emerald-50" x-text="tx?.formattedDate"></dd>
+                <dd class="tabular-nums-money font-medium text-emerald-950 dark:text-emerald-50" x-text="tx?.formattedDate"></dd>
             </div>
 
             <div class="flex items-center justify-between gap-4 py-2.5">
@@ -93,7 +93,7 @@
             <button
                 type="button"
                 @click="deleteTransaction()"
-                class="glass-pill inline-flex min-h-[40px] items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-rose-600 transition hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                class="tonal-pill inline-flex min-h-[40px] items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
             >
                 Hapus
             </button>

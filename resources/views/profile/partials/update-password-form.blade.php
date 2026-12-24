@@ -4,7 +4,7 @@
             Ubah Kata Sandi
         </h2>
 
-        <p class="mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
+        <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
             Pastikan akun Anda menggunakan kata sandi yang panjang dan unik agar tetap aman.
         </p>
     </header>

@@ -59,7 +59,7 @@
         <div class="flex items-center justify-between px-2">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-2xl py-1 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                 <x-application-logo class="h-9 w-9 shrink-0 rounded-xl shadow-emerald-soft" />
-                <span class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                <span class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     RapCash
                 </span>
             </a>
@@ -133,7 +133,7 @@
         </nav>
     </div>
 
-    <div class="glass-card rounded-2xl p-3">
+    <div class="rounded-2xl border border-emerald-950/10 bg-white/70 p-3 dark:border-white/10 dark:bg-emerald-950/45">
         <div class="flex items-center gap-3">
             @if (Auth::user()->avatarUrl())
                 <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}" class="h-10 w-10 shrink-0 rounded-xl object-cover" />
@@ -179,7 +179,7 @@
     <div class="glass-surface mx-auto flex max-w-2xl items-center justify-between rounded-full px-3.5 py-2">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-full pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
             <x-application-logo class="h-8 w-8 shrink-0 rounded-xl shadow-emerald-soft" />
-            <span class="font-display text-base font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+            <span class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">
                 RapCash
             </span>
         </a>

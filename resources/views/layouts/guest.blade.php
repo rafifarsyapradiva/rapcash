@@ -17,7 +17,7 @@
             <header class="flex items-center justify-between">
                 <a href="{{ url('/') }}" class="inline-flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                     <x-application-logo class="h-10 w-10 rounded-xl shadow-emerald-soft" />
-                    <span class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                    <span class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                         RapCash
                     </span>
                 </a>
@@ -29,7 +29,7 @@
                     :aria-pressed="$store.theme.dark.toString()"
                     :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                     :title="$store.theme.dark ? 'Mode Terang' : 'Mode Gelap'"
-                    class="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-xl text-emerald-900 transition-[border-color,transform] duration-150 hover:border-emerald-500/40 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                    class="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:border-emerald-500/40 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                 >
                     <svg x-show="!$store.theme.dark" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />

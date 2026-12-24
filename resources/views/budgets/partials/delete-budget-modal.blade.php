@@ -29,12 +29,12 @@
             Hapus Anggaran <span x-text="categoryName"></span>?
         </h2>
 
-        <div class="mt-3 rounded-2xl border border-emerald-950/10 bg-white/60 p-3.5 dark:border-white/10 dark:bg-emerald-950/40">
+        <div class="mt-3 border-y border-emerald-950/10 py-3 dark:border-white/10">
             <p class="text-xs text-emerald-900/75 dark:text-emerald-200/75">Batas anggaran periode {{ $periodLabel }}</p>
             <p class="tabular-nums-money mt-1 font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50" x-text="formattedLimit"></p>
         </div>
 
-        <p class="mt-3 text-sm text-emerald-900/80 dark:text-emerald-100/80">
+        <p class="prose-measure mt-3 text-sm text-emerald-900/80 dark:text-emerald-100/80">
             Menghapus anggaran ini tidak akan menghapus transaksi pengeluaran yang sudah tercatat.
         </p>
 

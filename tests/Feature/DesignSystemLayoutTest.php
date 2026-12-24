@@ -76,4 +76,64 @@ class DesignSystemLayoutTest extends TestCase
         $response->assertSee('Gagal memproses data.', false);
         $response->assertSee('Profil berhasil diperbarui.', false);
     }
+
+    public function test_public_and_app_views_lock_material_you_fonts_without_generic_ai_fonts(): void
+    {
+        $user = User::factory()->create();
+
+        $guestRoutes = [
+            url('/'),
+            route('login'),
+            route('register'),
+        ];
+
+        foreach ($guestRoutes as $url) {
+            $response = $this->get($url);
+            $response->assertOk();
+            $response->assertSee('Plus+Jakarta+Sans', false);
+            $response->assertSee('JetBrains+Mono', false);
+            $this->assertNoForbiddenFonts($response->getContent());
+        }
+
+        $authRoutes = [
+            route('dashboard'),
+            route('transactions.index'),
+            route('wallets.index'),
+            route('categories.index'),
+            route('budgets.index'),
+            route('profile.edit'),
+        ];
+
+        foreach ($authRoutes as $url) {
+            $response = $this->actingAs($user)->get($url);
+            $response->assertOk();
+            $response->assertSee('Plus+Jakarta+Sans', false);
+            $response->assertSee('JetBrains+Mono', false);
+            $this->assertNoForbiddenFonts($response->getContent());
+        }
+    }
+
+    private function assertNoForbiddenFonts(string $html): void
+    {
+        $forbiddenFonts = [
+            'Inter',
+            'Roboto',
+            'Arial',
+            'Open Sans',
+            'Poppins',
+            'Space Grotesk',
+            'Figtree',
+        ];
+
+        foreach ($forbiddenFonts as $font) {
+            $this->assertDoesNotMatchRegularExpression(
+                '/font-family[^;]*\b'.preg_quote($font, '/').'\b/i',
+                $html
+            );
+            $this->assertDoesNotMatchRegularExpression(
+                '/fonts\.googleapis\.com[^"\']*family=[^"\']*\b'.preg_quote(str_replace(' ', '+', $font), '/').'\b/i',
+                $html
+            );
+        }
+    }
 }

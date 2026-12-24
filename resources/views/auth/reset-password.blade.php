@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h1 class="font-display text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+        <h1 class="font-display text-2xl font-bold leading-[1.18] tracking-tight text-emerald-950 dark:text-emerald-50">
             Atur Ulang Kata Sandi
         </h1>
-        <p class="mt-1.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
+        <p class="prose-measure mt-1.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
             Buat kata sandi baru yang kuat untuk mengamankan akun RapCash Anda.
         </p>
     </div>

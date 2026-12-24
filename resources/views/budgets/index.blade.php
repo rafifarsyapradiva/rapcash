@@ -16,10 +16,10 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="font-display text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
+                <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Anggaran Bulanan
                 </h1>
-                <p class="mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
                     Tetapkan batas pengeluaran per kategori untuk {{ $periodLabel }} dan pantau sebelum limit terlewati.
                 </p>
             </div>
@@ -152,7 +152,7 @@
                         {{ RapCashCatalog::formatMoney($summary['totalLimit'], $currency) }}
                     </p>
                     <p class="mt-1 text-xs text-emerald-900/75 dark:text-emerald-200/75">
-                        {{ $summary['count'] }} kategori dianggarkan
+                        <span class="tabular-nums-money">{{ $summary['count'] }}</span> kategori dianggarkan
                     </p>
                 </article>
 
@@ -187,7 +187,7 @@
                     </p>
                     <p class="mt-1 text-xs font-medium {{ $attentionCount > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-emerald-900/75 dark:text-emerald-200/75' }}">
                         @if ($attentionCount > 0)
-                            {{ $attentionCount }} kategori mencapai atau melewati 80% batas
+                            <span class="tabular-nums-money">{{ $attentionCount }}</span> kategori mencapai atau melewati 80% batas
                         @else
                             Semua kategori berada di batas aman
                         @endif
@@ -213,7 +213,7 @@
                             <h2 class="font-display text-sm font-bold text-amber-950 sm:text-base dark:text-amber-100">
                                 Peringatan Batas Anggaran
                             </h2>
-                            <p class="mt-0.5 text-xs leading-relaxed text-amber-900/90 sm:text-sm dark:text-amber-100/85">
+                            <p class="prose-measure mt-0.5 text-xs text-amber-900/90 sm:text-sm dark:text-amber-100/85">
                                 @if ($summary['exceededCount'] > 0 && $summary['warningCount'] > 0)
                                     {{ $summary['exceededCount'] }} kategori telah melebihi batas bulanan dan {{ $summary['warningCount'] }} kategori mendekati batas (80% atau lebih).
                                 @elseif ($summary['exceededCount'] > 0)
@@ -236,7 +236,7 @@
                     <h2 class="mt-4 font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                         Belum ada anggaran untuk {{ $periodLabel }}
                     </h2>
-                    <p class="mx-auto mt-1 max-w-md text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                    <p class="prose-measure mx-auto mt-1 max-w-md text-sm text-emerald-900/75 dark:text-emerald-100/75">
                         Tetapkan batas pengeluaran per kategori agar pengeluaran harian tetap terkendali sepanjang bulan.
                     </p>
                     <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -375,7 +375,7 @@
                                         type="button"
                                         @click="$dispatch('open-budget-edit', @js($modalPayload))"
                                         aria-label="Ubah batas anggaran {{ $item['categoryName'] }}"
-                                        class="glass-pill inline-flex h-8 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/85 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-50"
+                                        class="tonal-pill inline-flex h-8 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-50"
                                     >
                                         Ubah Batas
                                     </button>
@@ -384,7 +384,7 @@
                                         type="button"
                                         @click="$dispatch('open-budget-delete', @js($modalPayload))"
                                         aria-label="Hapus anggaran {{ $item['categoryName'] }}"
-                                        class="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 transition hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />
@@ -404,13 +404,13 @@
                     class="glass-card rounded-3xl p-8 text-center"
                 >
                     <p class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50" x-text="activeStatus === 'attention' ? 'Tidak ada kategori yang mendekati atau melebihi batas' : 'Belum ada kategori dengan status aman'"></p>
-                    <p class="mt-1 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                    <p class="prose-measure mx-auto mt-1 text-sm text-emerald-900/75 dark:text-emerald-100/75">
                         Ubah filter status untuk melihat seluruh anggaran bulan {{ $periodLabel }}.
                     </p>
                     <button
                         type="button"
                         @click="activeStatus = 'all'"
-                        class="glass-pill mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                        class="tonal-pill mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                     >
                         Tampilkan Semua Anggaran
                     </button>

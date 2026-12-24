@@ -29,7 +29,7 @@
         <h2 class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
             Informasi Profil
         </h2>
-        <p class="mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
+        <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
             Perbarui data akun, foto profil, serta mata uang utama untuk tampilan nominal keuangan.
         </p>
     </header>
@@ -45,7 +45,7 @@
         <input type="hidden" name="remove_avatar" :value="removeAvatar ? '1' : '0'">
 
         <!-- Foto Profil -->
-        <div class="flex flex-col gap-4 rounded-2xl border border-emerald-900/10 bg-white/45 p-4 sm:flex-row sm:items-center dark:border-white/10 dark:bg-emerald-950/35">
+        <div class="flex flex-col gap-4 border-b border-emerald-900/10 pb-5 sm:flex-row sm:items-center dark:border-white/10">
             <div class="relative shrink-0">
                 <template x-if="previewUrl">
                     <img
@@ -81,7 +81,7 @@
                     />
                     <label
                         for="avatar"
-                        class="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-950 transition hover:border-emerald-500/40 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 dark:text-emerald-50"
+                        class="tonal-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-emerald-950 hover:border-emerald-500/40 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 dark:text-emerald-50"
                     >
                         <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -94,7 +94,7 @@
                         x-cloak
                         x-show="previewUrl"
                         @click="clearAvatar()"
-                        class="inline-flex items-center rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                        class="inline-flex items-center rounded-full px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
                     >
                         Hapus Foto
                     </button>

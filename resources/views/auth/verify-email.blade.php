@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div class="mb-5">
-        <h1 class="font-display text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+        <h1 class="font-display text-2xl font-bold leading-[1.18] tracking-tight text-emerald-950 dark:text-emerald-50">
             Verifikasi Email
         </h1>
-        <p class="mt-2 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+        <p class="prose-measure mt-2 text-sm text-emerald-950/70 dark:text-emerald-100/75">
             Terima kasih telah mendaftar. Sebelum mulai mencatat, buka tautan verifikasi yang baru saja kami kirim ke email Anda.
         </p>
     </div>

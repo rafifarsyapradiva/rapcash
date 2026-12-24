@@ -39,7 +39,7 @@
 
         <div class="flex items-start justify-between gap-4">
             <div>
-                <h2 id="budget-form-modal-title" class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                <h2 id="budget-form-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     <span x-text="mode === 'edit' ? 'Ubah Batas Anggaran' : 'Tambah Anggaran Bulanan'"></span>
                 </h2>
                 <p class="mt-0.5 text-xs text-emerald-900/75 sm:text-sm dark:text-emerald-100/75">
@@ -51,7 +51,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'budget-form-modal')"
                 aria-label="Tutup modal anggaran"
-                class="glass-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/80 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -86,7 +86,7 @@
                 <x-input-error :messages="$activeErrors->get('category_id')" class="mt-1.5" />
             </div>
 
-            <div x-show="mode === 'edit'" x-cloak class="rounded-2xl border border-emerald-950/10 bg-white/60 p-3.5 dark:border-white/10 dark:bg-emerald-950/40">
+            <div x-show="mode === 'edit'" x-cloak class="border-y border-emerald-950/10 py-3 dark:border-white/10">
                 <p class="text-xs font-medium text-emerald-900/75 dark:text-emerald-200/75">Kategori</p>
                 <p class="mt-0.5 font-display text-sm font-bold text-emerald-950 dark:text-emerald-50" x-text="categoryName"></p>
             </div>
@@ -128,7 +128,7 @@
                         <button
                             type="button"
                             @click="addQuickAmount({{ $preset }})"
-                            class="glass-pill rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-emerald-900/85 transition hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-300"
+                            class="tonal-pill rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-300"
                         >
                             +{{ $label }}
                         </button>

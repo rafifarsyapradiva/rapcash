@@ -45,10 +45,10 @@
 
         <div class="flex items-start justify-between gap-4">
             <div>
-                <h2 id="wallet-transfer-modal-title" class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                <h2 id="wallet-transfer-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     Transfer Antar Dompet
                 </h2>
-                <p class="mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/70">
                     Pindahkan saldo antar dompet tanpa tercatat sebagai pemasukan atau pengeluaran baru.
                 </p>
             </div>
@@ -57,7 +57,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'wallet-transfer-modal')"
                 aria-label="Tutup modal transfer"
-                class="glass-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -83,7 +83,7 @@
                         type="button"
                         @click="swapWallets()"
                         aria-label="Tukar dompet asal dan tujuan"
-                        class="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-sky-600 transition hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
+                        class="tonal-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-sky-600 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
@@ -118,7 +118,7 @@
                 <div class="flex items-center justify-between gap-2">
                     <x-input-label for="transfer_amount" value="Nominal Transfer ({{ $user->currency ?? 'IDR' }})" />
                     <span class="text-xs text-emerald-900/65 dark:text-emerald-200/70" x-show="selectedSource()">
-                        Tersedia: <strong class="font-mono" x-text="selectedSource()?.formattedBalance"></strong>
+                        Tersedia: <strong class="tabular-nums-money font-mono" x-text="selectedSource()?.formattedBalance"></strong>
                     </span>
                 </div>
 
@@ -139,7 +139,7 @@
                         <button
                             type="button"
                             @click="amount = '{{ $preset }}'"
-                            class="glass-pill rounded-full px-3 py-1 font-mono text-xs font-semibold text-emerald-900/80 transition hover:border-sky-500/40 hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-emerald-100/80 dark:hover:text-sky-300"
+                            class="tonal-pill rounded-full px-3 py-1 font-mono text-xs font-semibold text-emerald-900/80 hover:border-sky-500/40 hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-emerald-100/80 dark:hover:text-sky-300"
                         >
                             +{{ $label }}
                         </button>

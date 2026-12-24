@@ -51,10 +51,10 @@
 
         <div class="flex items-start justify-between gap-4">
             <div>
-                <h2 id="category-form-modal-title" class="font-display text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                <h2 id="category-form-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     <span x-text="mode === 'edit' ? 'Ubah Kategori Kustom' : 'Tambah Kategori Baru'"></span>
                 </h2>
-                <p class="mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/70">
                     Pilih tipe, ikon visual, dan warna agar transaksi cepat dikenali.
                 </p>
             </div>
@@ -63,7 +63,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'category-form-modal')"
                 aria-label="Tutup modal kategori"
-                class="glass-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -72,7 +72,7 @@
         </div>
 
         <!-- Live Visual Preview -->
-        <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-950/10 bg-white/60 p-3.5 dark:border-white/10 dark:bg-emerald-950/40">
+        <div class="mt-4 flex items-center justify-between gap-3 border-y border-emerald-950/10 py-3.5 dark:border-white/10">
             <div class="flex items-center gap-3 min-w-0">
                 <span
                     class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-colors"

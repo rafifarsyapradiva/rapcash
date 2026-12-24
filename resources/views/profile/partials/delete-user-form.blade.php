@@ -4,7 +4,7 @@
             Hapus Akun
         </h2>
 
-        <p class="mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
+        <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
             Setelah akun dihapus, seluruh dompet, transaksi, kategori khusus, dan anggaran akan terhapus permanen.
         </p>
     </header>

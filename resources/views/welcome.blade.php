@@ -18,7 +18,7 @@
             <div class="glass-surface mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 sm:px-5">
                 <a href="{{ url('/') }}" class="flex items-center gap-2.5 rounded-full pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                     <x-application-logo class="h-8 w-8 shrink-0 rounded-xl shadow-emerald-soft" />
-                    <span class="font-display text-base font-bold tracking-tight text-emerald-950 sm:text-lg dark:text-emerald-50">
+                    <span class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
                         RapCash
                     </span>
                 </a>
@@ -83,7 +83,7 @@
                         Catat uang harian dalam hitungan detik.
                     </h1>
 
-                    <p class="mt-5 max-w-lg text-base leading-relaxed text-emerald-950/70 sm:text-lg dark:text-emerald-100/75">
+                    <p class="prose-measure mt-5 text-base text-emerald-950/70 sm:text-lg dark:text-emerald-100/75">
                         RapCash membantu siapa saja memantau pemasukan, pengeluaran, dan transfer antar dompet tanpa istilah akuntansi yang rumit.
                     </p>
 
@@ -122,18 +122,18 @@
                         @endauth
                     </div>
 
-                    <dl class="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-emerald-950/10 pt-6 dark:border-white/10">
+                    <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-emerald-950/10 pt-6 sm:gap-6 dark:border-white/10">
                         <div>
                             <dt class="text-xs font-medium text-emerald-900/60 dark:text-emerald-200/65">Kecepatan catat</dt>
-                            <dd class="tabular-nums-money mt-1 font-mono text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">&lt; 10 dtk</dd>
+                            <dd class="tabular-nums-money mt-1 font-mono text-sm font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">&lt; 10 dtk</dd>
                         </div>
                         <div>
                             <dt class="text-xs font-medium text-emerald-900/60 dark:text-emerald-200/65">Kategori awal</dt>
-                            <dd class="tabular-nums-money mt-1 font-mono text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">13 siap pakai</dd>
+                            <dd class="tabular-nums-money mt-1 font-mono text-sm font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">13 siap pakai</dd>
                         </div>
                         <div>
                             <dt class="text-xs font-medium text-emerald-900/60 dark:text-emerald-200/65">Biaya</dt>
-                            <dd class="tabular-nums-money mt-1 font-mono text-base font-bold text-emerald-600 sm:text-lg dark:text-emerald-400">Rp 0</dd>
+                            <dd class="tabular-nums-money mt-1 font-mono text-sm font-bold text-emerald-600 sm:text-lg dark:text-emerald-400">Rp 0</dd>
                         </div>
                     </dl>
                 </div>
@@ -160,7 +160,7 @@
                             <div class="glass-card relative overflow-hidden rounded-3xl p-6 sm:p-7">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-2.5">
-                                        <x-application-logo class="h-8 w-8 rounded-lg" />
+                                        <x-application-logo class="h-8 w-8 rounded-xl" />
                                         <span class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">RapCash</span>
                                     </div>
                                     <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200">
@@ -208,10 +208,10 @@
             <section class="mt-20 grid items-stretch gap-8 border-t border-emerald-950/10 pt-14 lg:grid-cols-12 dark:border-white/10">
                 <div class="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5">
                     <div>
-                        <h2 class="font-display text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                        <h2 class="font-display text-2xl font-bold leading-[1.15] tracking-tight text-emerald-950 dark:text-emerald-50">
                             Semua dompet dalam satu pandangan
                         </h2>
-                        <p class="mt-2.5 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+                        <p class="prose-measure mt-2.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
                             Uang tunai, rekening bank, dan e-wallet tetap terpisah rapi, sementara total saldo gabungan terhitung otomatis.
                         </p>
                     </div>
@@ -264,12 +264,12 @@
                 </div>
 
                 <div class="flex flex-col justify-between py-2 lg:col-span-7 lg:pl-6">
-                    <h2 class="font-display text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                    <h2 class="font-display text-2xl font-bold leading-[1.15] tracking-tight text-emerald-950 dark:text-emerald-50">
                         Dirancang untuk kebiasaan harian
                     </h2>
 
-                    <div class="mt-6 space-y-6">
-                        <div class="flex items-start gap-4">
+                    <div class="mt-6 divide-y divide-emerald-950/10 dark:divide-white/10">
+                        <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
                             <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9" />
@@ -278,13 +278,13 @@
                             </span>
                             <div>
                                 <h3 class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">Input Cepat di Bawah 10 Detik</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+                                <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
                                     Pilih tipe transaksi, ketik nominal dengan pemisah ribuan otomatis, pilih dompet dan kategori bawaan yang sudah tersedia sejak pendaftaran.
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-4">
+                        <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
                             <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15V9m5 6V5m5 10v-3" />
@@ -292,13 +292,13 @@
                             </span>
                             <div>
                                 <h3 class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">Batas Anggaran &amp; Arus Kas Bulanan</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+                                <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
                                     Tetapkan batas pengeluaran per kategori dengan indikator warna bertahap sebelum anggaran bulanan terlewati, lengkap dengan ekspor laporan.
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-4">
+                        <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
                             <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -307,7 +307,7 @@
                             </span>
                             <div>
                                 <h3 class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">Privasi Saldo &amp; Kontras Nyaman</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-emerald-950/70 dark:text-emerald-100/75">
+                                <p class="prose-measure mt-1 text-sm text-emerald-950/70 dark:text-emerald-100/75">
                                     Sembunyikan angka saldo saat membuka aplikasi di tempat umum, dengan mode terang maupun gelap yang tetap nyaman dibaca.
                                 </p>
                             </div>
@@ -320,10 +320,10 @@
             <section class="mt-16">
                 <div class="glass-card flex flex-col items-start justify-between gap-6 rounded-3xl p-7 sm:flex-row sm:items-center sm:p-10">
                     <div class="max-w-xl">
-                        <h2 class="font-display text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl dark:text-emerald-50">
+                        <h2 class="font-display text-2xl font-bold leading-[1.15] tracking-tight text-emerald-950 sm:text-3xl dark:text-emerald-50">
                             Mulai rapikan catatan keuangan harian Anda.
                         </h2>
-                        <p class="mt-2 text-sm leading-relaxed text-emerald-950/70 sm:text-base dark:text-emerald-100/75">
+                        <p class="prose-measure mt-2 text-sm text-emerald-950/70 sm:text-base dark:text-emerald-100/75">
                             Buat akun baru dalam satu langkah. Dompet Tunai dan 13 kategori dasar langsung tersedia otomatis.
                         </p>
                     </div>

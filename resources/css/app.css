@@ -88,9 +88,13 @@
         @apply font-sans text-emerald-950 antialiased selection:bg-emerald-500/20 selection:text-emerald-950 dark:text-emerald-50 dark:selection:bg-emerald-400/25 dark:selection:text-emerald-50;
     }
 
-    h1, h2, h3, h4 {
+    h1, h2, h3, h4, h5, h6 {
         @apply font-display;
         text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
     }
 
     a, button, [role="button"], label, select {
@@ -148,13 +152,24 @@
         box-shadow: var(--rapcash-card-shadow), inset 0 1px 0 var(--rapcash-card-highlight);
     }
 
-    /* Floating blurred glass button / pill */
+    /* Floating blurred glass button / pill (only for floating controls) */
     .glass-pill {
         background-color: var(--rapcash-pill-bg);
         border: 1px solid var(--rapcash-pill-border);
         backdrop-filter: blur(18px) saturate(165%);
         -webkit-backdrop-filter: blur(18px) saturate(165%);
         box-shadow: var(--rapcash-pill-shadow), inset 0 1px 0 var(--rapcash-glass-highlight);
+    }
+
+    /* Material You tonal pill for static controls inside cards and lists (no decorative blur) */
+    .tonal-pill {
+        @apply border border-emerald-950/10 bg-emerald-950/[0.035] transition-[color,background-color,border-color,transform] duration-150 dark:border-white/10 dark:bg-white/[0.06];
+    }
+
+    /* Comfortable reading measure (65ch) & body line-height (1.65) */
+    .prose-measure {
+        max-width: 65ch;
+        line-height: 1.65;
     }
 
     /* Floating Emerald Liquid Glass primary action */

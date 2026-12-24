@@ -2,14 +2,14 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="font-display text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
+                <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Pengaturan Profil
                 </h1>
-                <p class="mt-0.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-950/70 dark:text-emerald-100/75">
                     Kelola nama, email, foto profil, mata uang default, dan keamanan akun.
                 </p>
             </div>
-            <span class="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+            <span class="tonal-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-200">
                 Mata Uang: {{ $user->currency ?? 'IDR' }}
             </span>
         </div>

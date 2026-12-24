@@ -36,10 +36,10 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="font-display text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
+                <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Riwayat Transaksi
                 </h1>
-                <p class="mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                <p class="prose-measure mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
                     Telusuri arus kas masuk, keluar, dan transfer antar dompet Anda.
                 </p>
             </div>
@@ -99,7 +99,7 @@
                 <div class="glass-card rounded-2xl p-4 sm:p-5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-emerald-900/70 sm:text-sm dark:text-emerald-100/75">
-                            Selisih Bersih ({{ $summary['count'] }} transaksi)
+                            Selisih Bersih (<span class="tabular-nums-money">{{ $summary['count'] }}</span> transaksi)
                         </span>
                         <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300" aria-hidden="true">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -139,7 +139,7 @@
                             type="button"
                             @click="showMobileFilters = !showMobileFilters"
                             :aria-expanded="showMobileFilters.toString()"
-                            class="glass-pill inline-flex min-h-[42px] items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-900 transition-[border-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:hidden dark:text-emerald-100"
+                            class="tonal-pill inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:hidden dark:text-emerald-100"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M6 12h12m-9 6h6" />
@@ -149,7 +149,7 @@
 
                         <button
                             type="submit"
-                            class="btn-glass-primary inline-flex min-h-[42px] items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold text-white transition-[background-color,transform] duration-150 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:text-sm dark:focus-visible:ring-offset-emerald-950"
+                            class="btn-glass-primary inline-flex min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white transition-[background-color,transform] duration-150 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:text-sm dark:focus-visible:ring-offset-emerald-950"
                         >
                             Terapkan
                         </button>
@@ -157,7 +157,7 @@
                         @if ($filters['has_active'])
                             <a
                                 href="{{ route('transactions.index') }}"
-                                class="glass-pill inline-flex min-h-[42px] items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-900/85 transition-[color,border-color] duration-150 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-50"
+                                class="tonal-pill inline-flex min-h-[42px] items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900/85 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-50"
                             >
                                 Reset
                             </a>
@@ -271,13 +271,13 @@
                         <h2 class="mt-4 font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                             Tidak ada transaksi yang cocok
                         </h2>
-                        <p class="mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                        <p class="prose-measure mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
                             Coba ubah kata kunci pencarian atau reset filter untuk melihat transaksi lainnya.
                         </p>
                         <div class="mt-5">
                             <a
                                 href="{{ route('transactions.index') }}"
-                                class="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-emerald-900 transition hover:border-emerald-500/40 dark:text-emerald-100"
+                                class="tonal-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-emerald-900 hover:border-emerald-500/40 dark:text-emerald-100"
                             >
                                 Reset Semua Filter
                             </a>
@@ -286,7 +286,7 @@
                         <h2 class="mt-4 font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                             Belum ada transaksi tercatat
                         </h2>
-                        <p class="mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                        <p class="prose-measure mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
                             Mulai catat pemasukan, pengeluaran harian, atau transfer antar dompet Anda dalam hitungan detik.
                         </p>
                         <div class="mt-5">
@@ -317,10 +317,10 @@
 
                         <section class="glass-card overflow-hidden rounded-3xl" aria-label="Transaksi tanggal {{ $dateLabel }}">
                             <header class="flex items-center justify-between border-b border-emerald-950/10 bg-emerald-950/[0.025] px-5 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-                                <h2 class="font-display text-xs font-bold uppercase tracking-wider text-emerald-900/70 dark:text-emerald-200/75">
+                                <h2 class="tabular-nums-money font-display text-sm font-bold text-emerald-900/85 dark:text-emerald-100/90">
                                     {{ $dateLabel }}
                                 </h2>
-                                <span class="text-xs font-medium text-emerald-900/55 dark:text-emerald-200/60">
+                                <span class="tabular-nums-money text-xs font-medium text-emerald-900/60 dark:text-emerald-200/65">
                                     {{ $dayTransactions->count() }} transaksi
                                 </span>
                             </header>
@@ -400,7 +400,7 @@
                                                     type="button"
                                                     @click="$dispatch('open-transaction-edit', @js($txPayload))"
                                                     aria-label="Ubah transaksi {{ $primaryTitle }}"
-                                                    class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                                    class="tonal-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                                 >
                                                     Ubah
                                                 </button>
@@ -409,7 +409,7 @@
                                                     type="button"
                                                     @click="$dispatch('open-transaction-delete', @js($txPayload))"
                                                     aria-label="Hapus transaksi {{ $primaryTitle }}"
-                                                    class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-rose-600 transition hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                                                    class="tonal-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
                                                 >
                                                     Hapus
                                                 </button>
