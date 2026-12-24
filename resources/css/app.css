@@ -2,6 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --rapcash-canvas: #F6FAF7;
+    --rapcash-sidebar-bg: #EFF6F1;
+    --rapcash-sidebar-border: rgba(6, 78, 59, 0.09);
+
+    --rapcash-primary: #10B981;
+    --rapcash-primary-deep: #059669;
+    --rapcash-primary-container: #D1FAE5;
+
+    --rapcash-income: #10B981;
+    --rapcash-expense: #F43F5E;
+    --rapcash-warning: #F59E0B;
+    --rapcash-transfer: #0EA5E9;
+
+    --rapcash-text-primary: #022C22;
+    --rapcash-text-secondary: rgba(6, 78, 59, 0.78);
+    --rapcash-text-muted: rgba(6, 78, 59, 0.62);
+
+    --rapcash-glass-bg: rgba(255, 255, 255, 0.72);
+    --rapcash-glass-bg-fallback: rgba(255, 255, 255, 0.96);
+    --rapcash-glass-border: rgba(6, 78, 59, 0.09);
+    --rapcash-glass-highlight: rgba(255, 255, 255, 0.88);
+    --rapcash-glass-shadow: 0 10px 30px -14px rgba(6, 78, 59, 0.14);
+
+    --rapcash-dock-bg: rgba(255, 255, 255, 0.78);
+    --rapcash-dock-shadow: 0 16px 38px -14px rgba(6, 78, 59, 0.2), 0 2px 8px -2px rgba(6, 78, 59, 0.06);
+
+    --rapcash-card-bg: rgba(255, 255, 255, 0.94);
+    --rapcash-card-border: rgba(6, 78, 59, 0.08);
+    --rapcash-card-highlight: rgba(255, 255, 255, 0.96);
+    --rapcash-card-shadow: 0 12px 32px -18px rgba(6, 78, 59, 0.11);
+
+    --rapcash-pill-bg: rgba(255, 255, 255, 0.74);
+    --rapcash-pill-border: rgba(6, 78, 59, 0.11);
+    --rapcash-pill-shadow: 0 6px 18px -8px rgba(6, 78, 59, 0.14);
+}
+
+.dark {
+    --rapcash-canvas: #091410;
+    --rapcash-sidebar-bg: #0D1C16;
+    --rapcash-sidebar-border: rgba(255, 255, 255, 0.08);
+
+    --rapcash-primary-container: rgba(16, 185, 129, 0.18);
+
+    --rapcash-text-primary: #ECFDF5;
+    --rapcash-text-secondary: rgba(209, 250, 229, 0.78);
+    --rapcash-text-muted: rgba(209, 250, 229, 0.62);
+
+    --rapcash-glass-bg: rgba(16, 36, 28, 0.68);
+    --rapcash-glass-bg-fallback: rgba(15, 34, 26, 0.96);
+    --rapcash-glass-border: rgba(255, 255, 255, 0.12);
+    --rapcash-glass-highlight: rgba(255, 255, 255, 0.1);
+    --rapcash-glass-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.56);
+
+    --rapcash-dock-bg: rgba(16, 36, 28, 0.76);
+    --rapcash-dock-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.66), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+
+    --rapcash-card-bg: rgba(15, 32, 25, 0.88);
+    --rapcash-card-border: rgba(255, 255, 255, 0.09);
+    --rapcash-card-highlight: rgba(255, 255, 255, 0.06);
+    --rapcash-card-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.5);
+
+    --rapcash-pill-bg: rgba(20, 44, 35, 0.7);
+    --rapcash-pill-border: rgba(255, 255, 255, 0.14);
+    --rapcash-pill-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45);
+}
+
 @layer base {
     [x-cloak] {
         display: none !important;
@@ -9,7 +76,8 @@
 
     html {
         scroll-behavior: smooth;
-        caret-color: #10B981;
+        caret-color: var(--rapcash-primary);
+        scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
     }
 
     body {
@@ -19,59 +87,64 @@
     h1, h2, h3, h4 {
         @apply font-display;
     }
+
+    a, button {
+        text-underline-offset: 0.2em;
+    }
 }
 
 @layer components {
-    /* Clean minimalist solid canvas (no gradient blobs) */
+    /* Clean minimalist solid canvas (no mesh gradient or decorative blobs) */
     .app-canvas {
-        background-color: #F6FAF7;
+        background-color: var(--rapcash-canvas);
     }
 
-    .dark .app-canvas {
-        background-color: #091410;
+    /* Second neutral layer for desktop sidebar (Material You surface separation) */
+    .glass-sidebar {
+        background-color: var(--rapcash-sidebar-bg);
+        border-right: 1px solid var(--rapcash-sidebar-border);
     }
 
     /* Floating iOS 26/27 Liquid Glass bar & controls with natural optical blur */
     .glass-surface {
-        background-color: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(6, 78, 59, 0.08);
-        backdrop-filter: blur(22px) saturate(165%);
-        -webkit-backdrop-filter: blur(22px) saturate(165%);
-        box-shadow: 0 10px 30px -14px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        background-color: var(--rapcash-glass-bg);
+        border: 1px solid var(--rapcash-glass-border);
+        backdrop-filter: blur(20px) saturate(165%);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
+        box-shadow: var(--rapcash-glass-shadow), inset 0 1px 0 var(--rapcash-glass-highlight);
     }
 
-    .dark .glass-surface {
-        background-color: rgba(16, 36, 28, 0.68);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    /* Floating bottom navigation dock */
+    .glass-dock {
+        background-color: var(--rapcash-dock-bg);
+        border: 1px solid var(--rapcash-glass-border);
+        backdrop-filter: blur(24px) saturate(175%);
+        -webkit-backdrop-filter: blur(24px) saturate(175%);
+        box-shadow: var(--rapcash-dock-shadow), inset 0 1px 0 var(--rapcash-glass-highlight);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass-surface,
+        .glass-dock,
+        .glass-pill {
+            background-color: var(--rapcash-glass-bg-fallback);
+        }
     }
 
     /* Minimalist Material You rounded card */
     .glass-card {
-        background-color: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(6, 78, 59, 0.08);
-        box-shadow: 0 12px 32px -18px rgba(6, 78, 59, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-
-    .dark .glass-card {
-        background-color: rgba(15, 32, 25, 0.86);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        background-color: var(--rapcash-card-bg);
+        border: 1px solid var(--rapcash-card-border);
+        box-shadow: var(--rapcash-card-shadow), inset 0 1px 0 var(--rapcash-card-highlight);
     }
 
     /* Floating blurred glass button / pill */
     .glass-pill {
-        background-color: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(6, 78, 59, 0.11);
+        background-color: var(--rapcash-pill-bg);
+        border: 1px solid var(--rapcash-pill-border);
         backdrop-filter: blur(18px) saturate(165%);
         -webkit-backdrop-filter: blur(18px) saturate(165%);
-        box-shadow: 0 6px 18px -8px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .dark .glass-pill {
-        background-color: rgba(20, 44, 35, 0.68);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        box-shadow: var(--rapcash-pill-shadow), inset 0 1px 0 var(--rapcash-glass-highlight);
     }
 
     /* Floating Emerald Liquid Glass primary action */
@@ -87,8 +160,26 @@
         background-color: rgba(5, 150, 105, 0.96);
     }
 
+    /* Liquid Glass Floating Action Button (FAB) */
+    .glass-fab {
+        background-color: rgba(16, 185, 129, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        backdrop-filter: blur(20px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        box-shadow: 0 16px 34px -10px rgba(5, 150, 105, 0.5), 0 4px 12px -4px rgba(6, 78, 59, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .glass-fab:hover {
+        background-color: rgba(5, 150, 105, 0.96);
+    }
+
+    .dark .glass-fab {
+        border-color: rgba(255, 255, 255, 0.24);
+        box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
     .glass-input {
-        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-900/40 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-200/40 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
+        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-950/45 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-100/45 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
     }
 
     .tabular-nums-money {

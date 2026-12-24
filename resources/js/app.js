@@ -42,6 +42,112 @@ Alpine.store('theme', {
     },
 });
 
+let nextToastId = 1;
+const toastTimers = new Map();
+
+Alpine.store('toast', {
+    items: [],
+
+    show(payload) {
+        const config = typeof payload === 'string' ? { message: payload } : (payload || {});
+        const message = (config.message ?? '').toString().trim();
+
+        if (!message) {
+            return null;
+        }
+
+        const allowedTypes = ['success', 'error', 'warning', 'info'];
+        const type = allowedTypes.includes(config.type) ? config.type : 'info';
+        const duration = typeof config.duration === 'number' ? config.duration : (type === 'error' ? 5600 : 4200);
+        const id = nextToastId++;
+
+        const item = {
+            id,
+            type,
+            title: config.title ? config.title.toString() : null,
+            message,
+            duration,
+            remaining: duration,
+            startedAt: Date.now(),
+            paused: false,
+        };
+
+        this.items = [...this.items.slice(-3), item];
+
+        if (duration > 0) {
+            this.scheduleDismiss(id, duration);
+        }
+
+        return id;
+    },
+
+    success(message, title = null) {
+        return this.show({ type: 'success', title, message });
+    },
+
+    error(message, title = null) {
+        return this.show({ type: 'error', title, message });
+    },
+
+    warning(message, title = null) {
+        return this.show({ type: 'warning', title, message });
+    },
+
+    info(message, title = null) {
+        return this.show({ type: 'info', title, message });
+    },
+
+    scheduleDismiss(id, delay) {
+        this.clearTimer(id);
+
+        const timer = window.setTimeout(() => {
+            this.dismiss(id);
+        }, delay);
+
+        toastTimers.set(id, timer);
+    },
+
+    clearTimer(id) {
+        const existing = toastTimers.get(id);
+        if (existing) {
+            window.clearTimeout(existing);
+            toastTimers.delete(id);
+        }
+    },
+
+    pause(id) {
+        const item = this.items.find((entry) => entry.id === id);
+        if (!item || item.paused || item.duration <= 0) {
+            return;
+        }
+
+        this.clearTimer(id);
+        const elapsed = Date.now() - item.startedAt;
+        item.remaining = Math.max(400, item.remaining - elapsed);
+        item.paused = true;
+    },
+
+    resume(id) {
+        const item = this.items.find((entry) => entry.id === id);
+        if (!item || !item.paused || item.duration <= 0) {
+            return;
+        }
+
+        item.paused = false;
+        item.startedAt = Date.now();
+        this.scheduleDismiss(id, item.remaining);
+    },
+
+    dismiss(id) {
+        this.clearTimer(id);
+        this.items = this.items.filter((entry) => entry.id !== id);
+    },
+});
+
+window.addEventListener('rapcash:toast', (event) => {
+    Alpine.store('toast').show(event.detail);
+});
+
 Alpine.start();
 
 function supportsWebGL() {

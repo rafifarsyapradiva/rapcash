@@ -5,30 +5,40 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'RapCash') }}</title>
+        <title>{{ $title ?? config('app.name', 'RapCash') }}</title>
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+        <x-font-assets />
         <x-theme-init />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="app-canvas min-h-screen">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+            Langsung ke konten utama
+        </a>
+
         <div class="min-h-screen">
             @include('layouts.navigation')
 
-            @isset($header)
-                <header class="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
-                    <div class="glass-surface rounded-2xl px-6 py-4">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <div class="flex min-h-screen flex-col lg:pl-72">
+                @isset($header)
+                    <header class="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-7">
+                        <div class="glass-surface rounded-2xl px-5 py-4 sm:px-6">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endisset
 
-            <main>
-                {{ $slot }}
-            </main>
+                <main id="main-content" class="flex-1 pb-28 lg:pb-12">
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
+
+        <x-quick-add-fab />
+        <x-quick-add-modal />
+        <x-toast-container />
     </body>
 </html>
