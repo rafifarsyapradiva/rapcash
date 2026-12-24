@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#F6FAF7">
         <meta name="description" content="RapCash — Catat pemasukan, pengeluaran, dan transfer antar dompet dalam hitungan detik dengan tampilan modern yang rapi dan ringan.">
 
         <title>{{ config('app.name', 'RapCash') }} — Catat Keuangan Harian dalam Hitungan Detik</title>
@@ -27,8 +28,10 @@
                         type="button"
                         x-data
                         @click="$store.theme.toggle()"
+                        :aria-pressed="$store.theme.dark.toString()"
                         :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-                        class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition hover:-translate-y-0.5 hover:border-emerald-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                        :title="$store.theme.dark ? 'Mode Terang' : 'Mode Gelap'"
+                        class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-emerald-500/35 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                     >
                         <svg x-show="!$store.theme.dark" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />

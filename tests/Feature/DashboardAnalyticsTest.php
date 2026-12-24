@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\TransactionType;
+use App\Models\Budget;
 use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\User;
@@ -300,5 +301,38 @@ class DashboardAnalyticsTest extends TestCase
         $response->assertSee('Belum ada pengeluaran bulan ini');
         $response->assertSee('Belum ada transaksi tercatat');
         $response->assertSee('Catat Transaksi Pertama');
+        $response->assertSee('Atur Anggaran');
+    }
+
+    public function test_dashboard_surfaces_monthly_budget_warnings_when_approaching_or_exceeding_limit(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-24 11:00:00'));
+
+        $user = User::factory()->create(['currency' => 'IDR']);
+        $wallet = Wallet::factory()->for($user)->create(['balance' => 3000000]);
+        $food = Category::factory()->for($user)->expense()->create(['name' => 'Makan & Minum']);
+
+        Budget::factory()->for($user)->create([
+            'category_id' => $food->id,
+            'amount_limit' => 1000000,
+            'month' => 12,
+            'year' => 2026,
+        ]);
+
+        Transaction::factory()->for($user)->expense()->create([
+            'wallet_id' => $wallet->id,
+            'category_id' => $food->id,
+            'amount' => 850000,
+            'transaction_date' => '2026-12-24',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertSee('Pemantauan Anggaran');
+        $response->assertSee('1 Peringatan Limit');
+        $response->assertSee('Makan &amp; Minum', false);
+        $response->assertSee('85,0%');
+        $response->assertSee('Mendekati Batas');
     }
 }

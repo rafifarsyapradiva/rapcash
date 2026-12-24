@@ -116,7 +116,7 @@
                             x-show="rawAmount !== ''"
                             x-cloak
                             @click="clearAmount()"
-                            class="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-300"
+                            class="rounded text-xs font-medium text-emerald-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300"
                         >
                             Reset nominal
                         </button>
@@ -231,7 +231,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="block text-sm font-medium text-emerald-950/90 dark:text-emerald-100/90">Kategori</span>
                         @if (Route::has('categories.index'))
-                            <a href="{{ route('categories.index') }}" class="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-300">
+                            <a href="{{ route('categories.index') }}" class="rounded text-xs font-medium text-emerald-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300">
                                 Atur kategori
                             </a>
                         @endif
@@ -269,11 +269,11 @@
                         <div class="flex items-center justify-between gap-2">
                             <x-input-label for="quick_add_date" value="Tanggal" />
                             <div class="flex items-center gap-1.5">
-                                <button type="button" @click="setDateOffset(0)" class="text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-300">
+                                <button type="button" @click="setDateOffset(0)" class="rounded text-[11px] font-semibold text-emerald-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300">
                                     Hari ini
                                 </button>
-                                <span class="text-emerald-900/30 dark:text-white/20">•</span>
-                                <button type="button" @click="setDateOffset(-1)" class="text-[11px] font-semibold text-emerald-900/70 hover:underline dark:text-emerald-200/75">
+                                <span class="text-emerald-900/40 dark:text-white/25" aria-hidden="true">•</span>
+                                <button type="button" @click="setDateOffset(-1)" class="rounded text-[11px] font-semibold text-emerald-900/80 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200/80">
                                     Kemarin
                                 </button>
                             </div>

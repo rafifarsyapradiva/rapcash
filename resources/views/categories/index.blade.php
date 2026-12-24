@@ -30,7 +30,19 @@
     </x-slot>
 
     <div
-        x-data="{ activeType: 'all' }"
+        x-data="{
+            activeType: 'all',
+            customCounts: {
+                all: {{ $customCategories->count() }},
+                expense: {{ $customCategories->where('type', CategoryType::Expense)->count() }},
+                income: {{ $customCategories->where('type', CategoryType::Income)->count() }},
+            },
+            defaultCounts: {
+                all: {{ $defaultCategories->count() }},
+                expense: {{ $defaultCategories->where('type', CategoryType::Expense)->count() }},
+                income: {{ $defaultCategories->where('type', CategoryType::Income)->count() }},
+            }
+        }"
         class="py-6 sm:py-8"
     >
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
@@ -42,8 +54,8 @@
                         role="tab"
                         :aria-selected="(activeType === 'all').toString()"
                         @click="activeType = 'all'"
-                        :class="activeType === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        :class="activeType === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Semua ({{ $categories->count() }})
                     </button>
@@ -53,8 +65,8 @@
                         role="tab"
                         :aria-selected="(activeType === 'expense').toString()"
                         @click="activeType = 'expense'"
-                        :class="activeType === 'expense' ? 'bg-rose-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                        :class="activeType === 'expense' ? 'bg-rose-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
                         Pengeluaran ({{ $categories->where('type', CategoryType::Expense)->count() }})
                     </button>
@@ -64,8 +76,8 @@
                         role="tab"
                         :aria-selected="(activeType === 'income').toString()"
                         @click="activeType = 'income'"
-                        :class="activeType === 'income' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        :class="activeType === 'income' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Pemasukan ({{ $categories->where('type', CategoryType::Income)->count() }})
                     </button>
@@ -141,7 +153,7 @@
                                             <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold {{ $category->type === CategoryType::Income ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300' }}">
                                                 {{ $category->type->label() }}
                                             </span>
-                                            <span class="text-[11px] text-emerald-900/60 dark:text-emerald-200/65">
+                                            <span class="text-[11px] text-emerald-900/75 dark:text-emerald-200/75">
                                                 {{ $category->transactions_count }} transaksi
                                             </span>
                                         </div>
@@ -173,6 +185,36 @@
                                 </div>
                             </article>
                         @endforeach
+                    </div>
+
+                    <div
+                        x-cloak
+                        x-show="customCounts[activeType] === 0"
+                        x-transition.opacity.duration.150ms
+                        class="mt-4 rounded-2xl border border-dashed border-emerald-950/15 bg-white/45 p-5 text-center dark:border-white/15 dark:bg-emerald-950/35"
+                    >
+                        <p class="text-sm font-medium text-emerald-950 dark:text-emerald-50">
+                            Belum ada kategori kustom untuk tipe ini
+                        </p>
+                        <p class="mt-1 text-xs text-emerald-900/75 dark:text-emerald-100/75">
+                            Tambahkan kategori kustom baru atau tampilkan seluruh tipe kategori.
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                            <button
+                                type="button"
+                                @click="activeType = 'all'"
+                                class="glass-pill inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                            >
+                                Tampilkan Semua
+                            </button>
+                            <button
+                                type="button"
+                                @click="$dispatch('open-category-create')"
+                                class="btn-glass-primary inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                Tambah Kategori
+                            </button>
+                        </div>
                     </div>
                 @endif
             </section>
@@ -226,7 +268,7 @@
                                             <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold {{ $category->type === CategoryType::Income ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300' }}">
                                                 {{ $category->type->label() }}
                                             </span>
-                                            <span class="rounded-full bg-emerald-950/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-900/65 dark:bg-white/[0.08] dark:text-emerald-200/70">
+                                            <span class="rounded-full bg-emerald-950/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-900/75 dark:bg-white/[0.08] dark:text-emerald-200/75">
                                                 Bawaan
                                             </span>
                                         </div>
@@ -234,6 +276,24 @@
                                 </div>
                             </article>
                         @endforeach
+                    </div>
+
+                    <div
+                        x-cloak
+                        x-show="defaultCounts[activeType] === 0"
+                        x-transition.opacity.duration.150ms
+                        class="mt-4 rounded-2xl border border-dashed border-emerald-950/15 bg-white/45 p-5 text-center dark:border-white/15 dark:bg-emerald-950/35"
+                    >
+                        <p class="text-sm font-medium text-emerald-950 dark:text-emerald-50">
+                            Tidak ada kategori bawaan pada tipe ini
+                        </p>
+                        <button
+                            type="button"
+                            @click="activeType = 'all'"
+                            class="glass-pill mt-3 inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                        >
+                            Tampilkan Semua
+                        </button>
                     </div>
                 @endif
             </section>

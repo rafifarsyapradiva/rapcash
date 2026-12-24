@@ -15,12 +15,12 @@
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
     >Hapus Akun</x-danger-button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
+    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" labelledBy="delete-account-modal-title" focusable>
         <form method="post" action="{{ route('profile.destroy') }}" class="p-6 sm:p-8">
             @csrf
             @method('delete')
 
-            <h2 class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
+            <h2 id="delete-account-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                 Yakin ingin menghapus akun?
             </h2>
 
@@ -29,10 +29,10 @@
             </p>
 
             <div class="mt-5">
-                <x-input-label for="password" value="Kata Sandi" class="sr-only" />
+                <x-input-label for="delete_account_password" value="Kata Sandi" class="sr-only" />
 
                 <x-text-input
-                    id="password"
+                    id="delete_account_password"
                     name="password"
                     type="password"
                     class="mt-1 block w-full sm:w-3/4"

@@ -68,8 +68,10 @@
                 type="button"
                 x-data
                 @click="$store.theme.toggle()"
+                :aria-pressed="$store.theme.dark.toString()"
                 :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-                class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition hover:-translate-y-0.5 hover:border-emerald-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                :title="$store.theme.dark ? 'Mode Terang' : 'Mode Gelap'"
+                class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-emerald-500/35 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
             >
                 <svg x-show="!$store.theme.dark" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
@@ -187,8 +189,10 @@
                 type="button"
                 x-data
                 @click="$store.theme.toggle()"
+                :aria-pressed="$store.theme.dark.toString()"
                 :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-                class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition hover:border-emerald-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                :title="$store.theme.dark ? 'Mode Terang' : 'Mode Gelap'"
+                class="glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:border-emerald-500/35 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
             >
                 <svg x-show="!$store.theme.dark" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
@@ -248,7 +252,7 @@
 </header>
 
 <!-- Mobile Floating Liquid Glass Bottom Navigation -->
-<nav aria-label="Navigasi bawah" class="fixed bottom-3 inset-x-3 z-40 sm:inset-x-6 lg:hidden">
+<nav aria-label="Navigasi bawah" class="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 sm:inset-x-6 lg:hidden">
     <div class="glass-dock mx-auto grid max-w-md grid-cols-5 items-center gap-1 rounded-full px-2 py-1.5">
         @foreach ($mobileDockItems as $item)
             @php
@@ -260,7 +264,7 @@
                 <a
                     href="{{ route($item['route']) }}"
                     @if ($active) aria-current="page" @endif
-                    class="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ $active ? 'bg-emerald-500/15 font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200' : 'font-medium text-emerald-950/70 hover:text-emerald-950 dark:text-emerald-100/70 dark:hover:text-emerald-50' }}"
+                    class="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] transition-[color,background-color,transform] duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ $active ? 'bg-emerald-500/15 font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200' : 'font-medium text-emerald-950/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50' }}"
                 >
                     <x-nav-icon :name="$item['icon']" class="h-5 w-5" />
                     <span class="truncate">{{ $item['label'] }}</span>

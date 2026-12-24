@@ -149,7 +149,7 @@
                             <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
                                 Pemasukan Bulan Ini
                             </h2>
-                            <p class="mt-0.5 text-xs text-emerald-900/55 dark:text-emerald-200/60">
+                            <p class="mt-0.5 text-xs text-emerald-900/75 dark:text-emerald-200/75">
                                 {{ $currentMonthLabel }}
                             </p>
                         </div>
@@ -173,7 +173,7 @@
                             <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
                                 Pengeluaran Bulan Ini
                             </h2>
-                            <p class="mt-0.5 text-xs text-emerald-900/55 dark:text-emerald-200/60">
+                            <p class="mt-0.5 text-xs text-emerald-900/75 dark:text-emerald-200/75">
                                 {{ $currentMonthLabel }}
                             </p>
                         </div>
@@ -201,7 +201,7 @@
                             <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
                                 Grafik Arus Kas
                             </h2>
-                            <p class="mt-0.5 text-xs text-emerald-900/65 dark:text-emerald-200/70" x-text="cashflowPeriod === 'weekly' ? 'Perbandingan pemasukan dan pengeluaran 7 hari terakhir' : 'Perbandingan pemasukan dan pengeluaran 6 bulan terakhir'"></p>
+                            <p class="mt-0.5 text-xs text-emerald-900/75 dark:text-emerald-200/75" x-text="cashflowPeriod === 'weekly' ? 'Perbandingan pemasukan dan pengeluaran 7 hari terakhir' : 'Perbandingan pemasukan dan pengeluaran 6 bulan terakhir'"></p>
                         </div>
 
                         <div role="tablist" aria-label="Periode grafik arus kas" class="glass-pill inline-flex items-center gap-1 rounded-full p-1">
@@ -210,8 +210,8 @@
                                 role="tab"
                                 :aria-selected="(cashflowPeriod === 'weekly').toString()"
                                 @click="setCashflowPeriod('weekly')"
-                                :class="cashflowPeriod === 'weekly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                :class="cashflowPeriod === 'weekly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 Mingguan
                             </button>
@@ -221,8 +221,8 @@
                                 role="tab"
                                 :aria-selected="(cashflowPeriod === 'monthly').toString()"
                                 @click="setCashflowPeriod('monthly')"
-                                :class="cashflowPeriod === 'monthly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                :class="cashflowPeriod === 'monthly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 Bulanan
                             </button>
@@ -262,7 +262,7 @@
                         <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
                             Pengeluaran per Kategori
                         </h2>
-                        <p class="mt-0.5 text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                        <p class="mt-0.5 text-xs text-emerald-900/75 dark:text-emerald-200/75">
                             Komposisi pengeluaran {{ $currentMonthLabel }}
                         </p>
                     </div>
@@ -325,6 +325,108 @@
                         </div>
                     @endif
                 </article>
+            </section>
+
+            <!-- Pemantauan Anggaran Bulan Ini -->
+            @php
+                $budgetSummary = $budgetOverview['summary'] ?? ['count' => 0, 'warningCount' => 0, 'exceededCount' => 0];
+                $budgetItems = collect($budgetOverview['items'] ?? []);
+                $attentionBudgetsCount = ($budgetSummary['warningCount'] ?? 0) + ($budgetSummary['exceededCount'] ?? 0);
+            @endphp
+            <section class="glass-card rounded-3xl p-5 sm:p-6" aria-labelledby="dashboard-budget-heading">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div>
+                            <h2 id="dashboard-budget-heading" class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
+                                Pemantauan Anggaran {{ $currentMonthLabel }}
+                            </h2>
+                            <p class="mt-0.5 text-xs text-emerald-900/75 dark:text-emerald-200/75">
+                                @if (($budgetSummary['count'] ?? 0) === 0)
+                                    Belum ada batas anggaran yang ditetapkan bulan ini.
+                                @elseif ($attentionBudgetsCount > 0)
+                                    {{ $attentionBudgetsCount }} dari {{ $budgetSummary['count'] }} kategori memerlukan perhatian.
+                                @else
+                                    Seluruh {{ $budgetSummary['count'] }} anggaran kategori berada di batas aman.
+                                @endif
+                            </p>
+                        </div>
+
+                        @if ($attentionBudgetsCount > 0)
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                                </svg>
+                                <span>{{ $attentionBudgetsCount }} Peringatan Limit</span>
+                            </span>
+                        @endif
+                    </div>
+
+                    <a
+                        href="{{ route('budgets.index') }}"
+                        class="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200 dark:hover:text-emerald-50"
+                    >
+                        <span>{{ ($budgetSummary['count'] ?? 0) > 0 ? 'Kelola Anggaran' : 'Atur Anggaran' }}</span>
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+
+                @if ($budgetItems->isNotEmpty())
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                        @foreach ($budgetItems->take(4) as $budgetItem)
+                            @php
+                                $bWarning = $budgetItem['status'] === 'warning';
+                                $bExceeded = $budgetItem['status'] === 'exceeded';
+                                $bBarClass = $bExceeded ? 'bg-rose-500' : ($bWarning ? 'bg-amber-500' : 'bg-emerald-500');
+                                $bPctClass = $bExceeded
+                                    ? 'text-rose-600 dark:text-rose-400'
+                                    : ($bWarning ? 'text-amber-700 dark:text-amber-300' : 'text-emerald-700 dark:text-emerald-300');
+                            @endphp
+                            <div class="rounded-2xl border border-emerald-950/10 bg-white/60 p-3.5 dark:border-white/10 dark:bg-emerald-950/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex min-w-0 items-center gap-2.5">
+                                        <span
+                                            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
+                                            style="background-color: {{ $budgetItem['categoryColor'] }}1A; border-color: {{ $budgetItem['categoryColor'] }}3D; color: {{ $budgetItem['categoryColor'] }};"
+                                        >
+                                            <x-financial-icon :name="$budgetItem['categoryIcon']" class="h-4 w-4" />
+                                        </span>
+                                        <span class="truncate text-sm font-semibold text-emerald-950 dark:text-emerald-50">
+                                            {{ $budgetItem['categoryName'] }}
+                                        </span>
+                                    </div>
+
+                                    <span class="tabular-nums-money shrink-0 font-mono text-xs font-bold {{ $bPctClass }}">
+                                        {{ number_format($budgetItem['percentage'], 1, ',', '.') }}%
+                                    </span>
+                                </div>
+
+                                <div
+                                    class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-emerald-950/10 dark:bg-white/10"
+                                    role="progressbar"
+                                    aria-valuenow="{{ min(100, (int) round($budgetItem['percentage'])) }}"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-label="Progres anggaran {{ $budgetItem['categoryName'] }}"
+                                >
+                                    <div class="h-full rounded-full transition-[width] duration-300 {{ $bBarClass }}" style="width: {{ $budgetItem['progressWidth'] }}%;"></div>
+                                </div>
+
+                                <div class="mt-2 flex items-center justify-between gap-2 text-xs text-emerald-900/75 dark:text-emerald-200/75">
+                                    <span class="tabular-nums-money font-mono">
+                                        <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($budgetItem['spent'], $currency) }}</span>
+                                        <span x-cloak x-show="hideBalances">••••</span>
+                                        /
+                                        <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($budgetItem['limit'], $currency) }}</span>
+                                        <span x-cloak x-show="hideBalances">••••</span>
+                                    </span>
+                                    <span class="font-semibold {{ $bPctClass }}">{{ $budgetItem['statusLabel'] }}</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </section>
 
             <!-- Daftar Transaksi Terakhir -->

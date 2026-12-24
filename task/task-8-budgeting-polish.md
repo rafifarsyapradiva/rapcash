@@ -7,7 +7,7 @@
 - Skill: `impeccable`, `web-design-guidelines`, `frontend-ui-engineering`
 
 ## Checklist Pengerjaan
-- [ ] Implementasikan fitur Anggaran Bulanan (`BudgetController`, UI progress bar & peringatan warna Amber `#F59E0B` saat mendekati/melebihi limit).
-- [ ] Aktifkan toggle Dark Mode (`#091410` Deep Forest Charcoal solid minimalis + kontrol Liquid Glass Dark) yang persisten.
-- [ ] Poles micro-interactions, transisi tab, dan empty states di seluruh halaman.
-- [ ] Lakukan audit UI/UX menggunakan `web-design-guidelines` (kontras warna, aksesibilitas keyboard, responsivitas mobile-first).
+- [x] Implementasikan fitur Anggaran Bulanan (`BudgetController`, UI progress bar & peringatan warna Amber `#F59E0B` saat mendekati/melebihi limit).
+- [x] Aktifkan toggle Dark Mode (`#091410` Deep Forest Charcoal solid minimalis + kontrol Liquid Glass Dark) yang persisten.
+- [x] Poles micro-interactions, transisi tab, dan empty states di seluruh halaman.
+- [x] Lakukan audit UI/UX menggunakan `web-design-guidelines` (kontras warna, aksesibilitas keyboard, responsivitas mobile-first).

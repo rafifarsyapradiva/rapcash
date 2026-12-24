@@ -6,6 +6,7 @@ use App\Enums\TransactionType;
 use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\Wallet;
+use App\Support\BudgetProgressCalculator;
 use App\Support\RapCashCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -55,6 +56,11 @@ class DashboardController extends Controller
 
         $cashflowSeries = $this->buildCashflowSeries($user->id, $today, $monthEnd);
         $expenseByCategory = $this->buildExpenseByCategory($user->id, $monthStart, $monthEnd);
+        $budgetOverview = BudgetProgressCalculator::summarizeForMonth(
+            $user,
+            (int) $now->format('n'),
+            (int) $now->format('Y')
+        );
 
         $recentTransactions = Transaction::query()
             ->where('user_id', $user->id)
@@ -86,6 +92,7 @@ class DashboardController extends Controller
             ],
             'cashflowSeries' => $cashflowSeries,
             'expenseByCategory' => $expenseByCategory,
+            'budgetOverview' => $budgetOverview,
             'recentTransactions' => $recentTransactions,
         ]);
     }

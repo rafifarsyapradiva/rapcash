@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+    color-scheme: light;
+
     --rapcash-canvas: #F6FAF7;
     --rapcash-sidebar-bg: #EFF6F1;
     --rapcash-sidebar-border: rgba(6, 78, 59, 0.09);
@@ -17,8 +19,8 @@
     --rapcash-transfer: #0EA5E9;
 
     --rapcash-text-primary: #022C22;
-    --rapcash-text-secondary: rgba(6, 78, 59, 0.78);
-    --rapcash-text-muted: rgba(6, 78, 59, 0.62);
+    --rapcash-text-secondary: rgba(6, 78, 59, 0.82);
+    --rapcash-text-muted: rgba(6, 78, 59, 0.76);
 
     --rapcash-glass-bg: rgba(255, 255, 255, 0.72);
     --rapcash-glass-bg-fallback: rgba(255, 255, 255, 0.96);
@@ -40,6 +42,8 @@
 }
 
 .dark {
+    color-scheme: dark;
+
     --rapcash-canvas: #091410;
     --rapcash-sidebar-bg: #0D1C16;
     --rapcash-sidebar-border: rgba(255, 255, 255, 0.08);
@@ -86,6 +90,12 @@
 
     h1, h2, h3, h4 {
         @apply font-display;
+        text-wrap: balance;
+    }
+
+    a, button, [role="button"], label, select {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
     }
 
     a, button {
@@ -179,7 +189,17 @@
     }
 
     .glass-input {
-        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-950/45 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-100/45 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
+        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-950/55 shadow-sm transition-[border-color,background-color,box-shadow] duration-150 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-100/55 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
+    }
+
+    select.glass-input option {
+        background-color: #FFFFFF;
+        color: #022C22;
+    }
+
+    .dark select.glass-input option {
+        background-color: #0D1C16;
+        color: #ECFDF5;
     }
 
     .tabular-nums-money {
@@ -191,5 +211,13 @@
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

@@ -61,6 +61,12 @@
         x-data="{
             activeType: 'all',
             hideBalances: false,
+            typeCounts: {
+                all: {{ $wallets->count() }},
+                @foreach ($walletTypes as $walletType)
+                    '{{ $walletType->value }}': {{ $wallets->where('type', $walletType)->count() }},
+                @endforeach
+            },
             init() {
                 try {
                     this.hideBalances = localStorage.getItem('rapcash-hide-balances') === '1';
@@ -118,7 +124,7 @@
                                 $typeCount = $wallets->where('type', $walletType)->count();
                             @endphp
                             <div class="rounded-2xl border border-emerald-950/10 bg-white/55 px-3.5 py-2.5 dark:border-white/10 dark:bg-emerald-950/40">
-                                <p class="text-[11px] font-medium text-emerald-900/65 dark:text-emerald-200/70">
+                                <p class="text-[11px] font-medium text-emerald-900/75 dark:text-emerald-200/75">
                                     {{ $walletType->label() }} ({{ $typeCount }})
                                 </p>
                                 <p class="tabular-nums-money mt-0.5 font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50">
@@ -139,8 +145,8 @@
                         role="tab"
                         :aria-selected="(activeType === 'all').toString()"
                         @click="activeType = 'all'"
-                        :class="activeType === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        :class="activeType === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                        class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Semua ({{ $wallets->count() }})
                     </button>
@@ -154,8 +160,8 @@
                             role="tab"
                             :aria-selected="(activeType === '{{ $walletType->value }}').toString()"
                             @click="activeType = '{{ $walletType->value }}'"
-                            :class="activeType === '{{ $walletType->value }}' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            :class="activeType === '{{ $walletType->value }}' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
+                            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
                             {{ $walletType->label() }} ({{ $countByType }})
                         </button>
@@ -282,6 +288,36 @@
                             </div>
                         </article>
                     @endforeach
+                </div>
+
+                <div
+                    x-cloak
+                    x-show="typeCounts[activeType] === 0"
+                    x-transition.opacity.duration.150ms
+                    class="glass-card rounded-3xl p-8 text-center"
+                >
+                    <p class="font-display text-base font-bold text-emerald-950 dark:text-emerald-50">
+                        Belum ada dompet pada kategori tipe ini
+                    </p>
+                    <p class="mt-1 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                        Tambahkan dompet baru atau lihat seluruh daftar dompet Anda.
+                    </p>
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                        <button
+                            type="button"
+                            @click="activeType = 'all'"
+                            class="glass-pill inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                        >
+                            Tampilkan Semua Dompet
+                        </button>
+                        <button
+                            type="button"
+                            @click="$dispatch('open-wallet-create')"
+                            class="btn-glass-primary inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        >
+                            Tambah Dompet
+                        </button>
+                    </div>
                 </div>
             @endif
 

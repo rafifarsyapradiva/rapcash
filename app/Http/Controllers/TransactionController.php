@@ -10,7 +10,10 @@ use App\Http\Requests\Transactions\StoreTransactionRequest;
 use App\Http\Requests\Transactions\UpdateTransactionRequest;
 use App\Models\Category;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Models\Wallet;
+use App\Support\BudgetProgressCalculator;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -123,7 +126,7 @@ class TransactionController extends Controller
         $validated = $request->validated();
         [$type, $wallet, $targetWallet, $category] = $this->resolveAuthorizedRelations($validated);
 
-        $action->handle(
+        $transaction = $action->handle(
             user: $request->user(),
             type: $type,
             wallet: $wallet,
@@ -134,8 +137,16 @@ class TransactionController extends Controller
             note: $validated['note'] ?? null,
         );
 
-        return redirect($this->resolveRedirectTarget($validated['redirect_to'] ?? null))
+        $redirect = redirect($this->resolveRedirectTarget($validated['redirect_to'] ?? null))
             ->with('success', 'Transaksi berhasil dicatat.');
+
+        return $this->attachBudgetWarningIfNeeded(
+            $redirect,
+            $request->user(),
+            $type,
+            $category,
+            $transaction->transaction_date
+        );
     }
 
     /**
@@ -148,7 +159,7 @@ class TransactionController extends Controller
         $validated = $request->validated();
         [$type, $wallet, $targetWallet, $category] = $this->resolveAuthorizedRelations($validated);
 
-        $action->handle(
+        $updated = $action->handle(
             user: $request->user(),
             transaction: $transaction,
             type: $type,
@@ -160,8 +171,16 @@ class TransactionController extends Controller
             note: $validated['note'] ?? null,
         );
 
-        return redirect($this->resolveRedirectTarget($validated['redirect_to'] ?? null))
+        $redirect = redirect($this->resolveRedirectTarget($validated['redirect_to'] ?? null))
             ->with('success', 'Transaksi berhasil diperbarui.');
+
+        return $this->attachBudgetWarningIfNeeded(
+            $redirect,
+            $request->user(),
+            $type,
+            $category,
+            $updated->transaction_date
+        );
     }
 
     /**
@@ -305,5 +324,21 @@ class TransactionController extends Controller
         }
 
         return route('transactions.index');
+    }
+
+    private function attachBudgetWarningIfNeeded(
+        RedirectResponse $redirect,
+        User $user,
+        TransactionType $type,
+        ?Category $category,
+        CarbonInterface|string $transactionDate
+    ): RedirectResponse {
+        if ($type !== TransactionType::Expense || ! $category) {
+            return $redirect;
+        }
+
+        $warning = BudgetProgressCalculator::evaluateCategoryAlert($user, $category->id, $transactionDate);
+
+        return $warning !== null ? $redirect->with('warning', $warning) : $redirect;
     }
 }

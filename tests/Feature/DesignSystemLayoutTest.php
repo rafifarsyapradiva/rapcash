@@ -27,6 +27,20 @@ class DesignSystemLayoutTest extends TestCase
         $response->assertSee('quick-add-transaction', false);
         $response->assertSee('Catat Transaksi Cepat');
         $response->assertSee('data-rapcash-toast-container', false);
+        $response->assertSee('meta name="theme-color"', false);
+        $response->assertSee('rapcash-theme', false);
+        $response->assertSee(':aria-pressed="$store.theme.dark.toString()"', false);
+    }
+
+    public function test_budgets_page_uses_app_shell_and_marks_budget_navigation_active(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('budgets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Anggaran Bulanan');
+        $response->assertSee('aria-current="page"', false);
     }
 
     public function test_profile_page_uses_app_shell_and_marks_profile_navigation_active(): void
