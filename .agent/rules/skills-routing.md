@@ -1,0 +1,20 @@
+# Skills Routing Rules (Hemat Token & Anti-Bentrok)
+
+Gunakan skill di `.agent/skills/` secara selektif sesuai fase pekerjaan. **Jangan** membaca atau memuat semua skill sekaligus untuk satu prompt.
+
+## 1. Pemetaan Fase ke Skill
+
+| Jenis Pekerjaan / Scope | Skill yang Diaktifkan | Fokus Utama |
+| :--- | :--- | :--- |
+| Backend Laravel (Controller, Model, Eloquent, Migrasi, Form Request, Queue, API, Service/Action) | `laravel-best-practices` | Pencegahan N+1, indexing DB, validasi, struktur arsitektur Laravel |
+| Membangun UI & Frontend (Blade, Tailwind CSS, Alpine.js, Vue.js, React, layout, form) | `frontend-ui-engineering` + `web-design-guidelines` | Komponen bersih, WCAG 2.1 AA, keyboard focus (`focus-visible`), ARIA, Core Web Vitals |
+| Audit visual, anti-template AI, `/critique`, `/audit`, `/polish`, atau finishing UI | `impeccable` | Hapus desain generik AI, perkuat hierarki visual, warna, spacing, dan detail interaksi |
+| Review akhir, refactor, perbaikan bug kritis, atau sebelum commit | `code-review-and-quality` + `code-simplification` | Kualitas kode, penyederhanaan abstraksi berlebih, verifikasi build/test |
+| Menulis test otomatis atau fitur dengan logika bisnis berisiko (billing, auth, webhook) | `test-driven-development` | Alur test-first dan verifikasi perilaku sebelum dianggap selesai |
+
+## 2. Aturan Prioritas & Pencegahan Bentrok
+
+1. **Aturan proyek menang:** Konvensi arsitektur, versi framework, dan instruksi eksplisit di workspace selalu mengalahkan aturan umum dari skill eksternal.
+2. **Pembagian peran UI:** Saat membuat tampilan, `frontend-ui-engineering` dan `web-design-guidelines` mengatur struktur kode serta aksesibilitas; `impeccable` hanya dipakai pada tahap *critique/audit/polish* estetika agar tidak tumpang tindih.
+3. **Tugas kecil tanpa skill:** Untuk perbaikan typo, edit 1–2 baris, atau tanya-jawab konsep singkat, **lewati** pemuatan skill agar konteks tetap ringan.
+4. **Wajib verifikasi:** Sebelum menyatakan tugas kode selesai, cantumkan bukti cek aktual (hasil test, build, atau pengecekan error) sesuai prinsip `code-review-and-quality`.
