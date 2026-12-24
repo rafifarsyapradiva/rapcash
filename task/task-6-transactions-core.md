@@ -7,8 +7,8 @@
 - Skill: `laravel-best-practices`, `frontend-ui-engineering`, `test-driven-development`
 
 ## Checklist Pengerjaan
-- [ ] Buat `TransactionController`, Form Request validation, dan `TransactionPolicy`.
-- [ ] Implementasikan logika pembaruan saldo dompet otomatis saat transaksi dibuat, diubah, atau dihapus (`DB::transaction`).
-- [ ] Bangun Modal Quick Add Transaksi via Alpine.js (Tipe: Pemasukan/Pengeluaran/Transfer, Nominal dengan pemisah ribuan otomatis, Dompet, Kategori, Tanggal, Catatan).
-- [ ] Bangun halaman Daftar Transaksi lengkap dengan pencarian catatan dan filter (rentang tanggal, tipe, dompet, kategori).
-- [ ] Pastikan UX input cepat dan responsif di perangkat mobile.
+- [x] Buat `TransactionController`, Form Request validation, dan `TransactionPolicy`.
+- [x] Implementasikan logika pembaruan saldo dompet otomatis saat transaksi dibuat, diubah, atau dihapus (`DB::transaction`).
+- [x] Bangun Modal Quick Add Transaksi via Alpine.js (Tipe: Pemasukan/Pengeluaran/Transfer, Nominal dengan pemisah ribuan otomatis, Dompet, Kategori, Tanggal, Catatan).
+- [x] Bangun halaman Daftar Transaksi lengkap dengan pencarian catatan dan filter (rentang tanggal, tipe, dompet, kategori).
+- [x] Pastikan UX input cepat dan responsif di perangkat mobile.

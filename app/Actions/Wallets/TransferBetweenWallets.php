@@ -27,22 +27,23 @@ class TransferBetweenWallets
         float|int|string $amount,
         CarbonInterface|string|null $transactionDate = null,
         ?string $note = null,
+        string $errorBag = 'walletTransfer',
     ): Transaction {
         $amountCents = (int) round(((float) $amount) * 100);
 
         if ($amountCents <= 0) {
             throw ValidationException::withMessages([
                 'amount' => 'Nominal transfer harus lebih dari 0.',
-            ])->errorBag('walletTransfer');
+            ])->errorBag($errorBag);
         }
 
         if ($sourceWallet->id === $targetWallet->id) {
             throw ValidationException::withMessages([
                 'target_wallet_id' => 'Dompet tujuan harus berbeda dari dompet asal.',
-            ])->errorBag('walletTransfer');
+            ])->errorBag($errorBag);
         }
 
-        return DB::transaction(function () use ($user, $sourceWallet, $targetWallet, $amountCents, $transactionDate, $note): Transaction {
+        return DB::transaction(function () use ($user, $sourceWallet, $targetWallet, $amountCents, $transactionDate, $note, $errorBag): Transaction {
             $lockedWallets = Wallet::query()
                 ->whereIn('id', [$sourceWallet->id, $targetWallet->id])
                 ->orderBy('id')
@@ -56,7 +57,7 @@ class TransferBetweenWallets
             if (! $lockedSource || ! $lockedTarget) {
                 throw ValidationException::withMessages([
                     'source_wallet_id' => 'Dompet asal atau tujuan tidak ditemukan.',
-                ])->errorBag('walletTransfer');
+                ])->errorBag($errorBag);
             }
 
             if ($lockedSource->user_id !== $user->id || $lockedTarget->user_id !== $user->id) {
@@ -69,7 +70,7 @@ class TransferBetweenWallets
             if ($amountCents > $sourceCents) {
                 throw ValidationException::withMessages([
                     'amount' => 'Saldo dompet asal tidak mencukupi untuk melakukan transfer ini.',
-                ])->errorBag('walletTransfer');
+                ])->errorBag($errorBag);
             }
 
             $lockedSource->balance = number_format(($sourceCents - $amountCents) / 100, 2, '.', '');
