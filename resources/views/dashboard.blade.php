@@ -1,12 +1,39 @@
-<x-app-layout>
+@php
+    use App\Enums\TransactionType;
+    use App\Support\RapCashCatalog;
+
+    $walletsPayload = $wallets->map(fn ($wallet): array => [
+        'id' => $wallet->id,
+        'name' => $wallet->name,
+        'type' => $wallet->type->value,
+        'typeLabel' => $wallet->type->label(),
+        'balance' => (float) $wallet->balance,
+        'formattedBalance' => RapCashCatalog::formatMoney($wallet->balance, $currency),
+        'icon' => $wallet->icon ?: 'wallet',
+        'color' => RapCashCatalog::safeHexColor($wallet->color),
+    ])->values();
+
+    $categoriesPayload = $categories->map(fn ($category): array => [
+        'id' => $category->id,
+        'name' => $category->name,
+        'type' => $category->type->value,
+        'icon' => $category->icon ?: 'tag',
+        'color' => RapCashCatalog::safeHexColor($category->color),
+    ])->values();
+
+    $todayStr = now()->toDateString();
+    $yesterdayStr = now()->subDay()->toDateString();
+@endphp
+
+<x-app-layout title="Beranda Keuangan — RapCash">
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h1 class="font-display text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Beranda Keuangan
                 </h1>
-                <p class="mt-0.5 text-sm text-emerald-900/70 dark:text-emerald-100/75">
-                    Halo, {{ Auth::user()->name }}. Ringkasan saldo dan arus kas Anda siap dikelola.
+                <p class="mt-0.5 text-sm text-emerald-900/75 dark:text-emerald-100/75">
+                    Ringkasan saldo dan arus kas {{ $currentMonthLabel }} untuk {{ $user->name }}.
                 </p>
             </div>
 
@@ -14,7 +41,7 @@
                 type="button"
                 x-data
                 @click="$dispatch('open-modal', 'quick-add-transaction')"
-                class="btn-glass-primary hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:inline-flex"
+                class="btn-glass-primary hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:inline-flex dark:focus-visible:ring-offset-emerald-950"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
@@ -24,84 +51,443 @@
         </div>
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div
+        x-data="dashboardAnalytics({
+            currency: @js($currency),
+            cashflow: @js($cashflowSeries),
+            expenseCategories: @js($expenseByCategory),
+        })"
+        class="py-6 sm:py-8"
+    >
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <!-- Hero Kartu Saldo Utama -->
+            <section class="glass-card rounded-3xl p-6 sm:p-8" aria-labelledby="dashboard-total-balance-heading">
                 <div class="flex flex-wrap items-start justify-between gap-6">
-                    <div>
-                        <p class="text-sm font-medium text-emerald-900/70 dark:text-emerald-100/75">
-                            Total Saldo Gabungan
-                        </p>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2.5">
+                            <h2 id="dashboard-total-balance-heading" class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
+                                Total Saldo Gabungan ({{ $wallets->count() }} Dompet)
+                            </h2>
+
+                            <button
+                                type="button"
+                                @click="togglePrivacy()"
+                                :aria-pressed="hideBalances.toString()"
+                                :aria-label="hideBalances ? 'Tampilkan nominal saldo' : 'Sembunyikan nominal saldo'"
+                                class="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/75 transition hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                            >
+                                <svg x-show="!hideBalances" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+                                    <circle cx="12" cy="12" r="2.75" />
+                                </svg>
+                                <svg x-cloak x-show="hideBalances" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58a2.75 2.75 0 003.84 3.84M9.88 5.09A10.45 10.45 0 0112 4.9c6 0 9.75 7.1 9.75 7.1a17.65 17.65 0 01-3.16 4.19M6.23 6.23A17.4 17.4 0 002.25 12s3.75 6.75 9.75 6.75a10.4 10.4 0 004.12-.83" />
+                                </svg>
+                            </button>
+                        </div>
+
                         <p class="tabular-nums-money mt-2 font-mono text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl dark:text-emerald-50">
-                            {{ Auth::user()->currency ?? 'IDR' }} 0
+                            <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($totalBalance, $currency) }}</span>
+                            <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
                         </p>
-                        <p class="mt-2 max-w-xl text-sm text-emerald-900/70 dark:text-emerald-100/75">
-                            Kerangka App Shell Material You × Liquid Glass sudah aktif. Mulai dari tombol <span class="font-semibold text-emerald-700 dark:text-emerald-300">+</span> untuk mencoba modal Quick Add atau uji notifikasi global.
-                        </p>
+
+                        @if ($wallets->isNotEmpty())
+                            <div class="mt-4 flex flex-wrap items-center gap-2">
+                                @foreach ($wallets->take(4) as $wallet)
+                                    @php
+                                        $walletColor = RapCashCatalog::safeHexColor($wallet->color);
+                                    @endphp
+                                    <span class="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-emerald-950 dark:text-emerald-50">
+                                        <span class="h-2 w-2 shrink-0 rounded-full" style="background-color: {{ $walletColor }};" aria-hidden="true"></span>
+                                        <span class="max-w-[120px] truncate">{{ $wallet->name }}</span>
+                                        <span class="tabular-nums-money font-mono font-semibold text-emerald-900/80 dark:text-emerald-200/85">
+                                            <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($wallet->balance, $currency) }}</span>
+                                            <span x-cloak x-show="hideBalances">••••</span>
+                                        </span>
+                                    </span>
+                                @endforeach
+
+                                @if ($wallets->count() > 4)
+                                    <a
+                                        href="{{ route('wallets.index') }}"
+                                        class="glass-pill inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:border-emerald-500/40 dark:text-emerald-300"
+                                    >
+                                        +{{ $wallets->count() - 4 }} dompet lainnya
+                                    </a>
+                                @endif
+                            </div>
+                        @else
+                            <p class="mt-3 text-sm text-emerald-900/70 dark:text-emerald-100/75">
+                                Belum ada dompet terdaftar. Tambahkan dompet untuk mulai melacak saldo Anda.
+                            </p>
+                        @endif
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <x-secondary-button
-                            x-data
-                            @click="$store.toast.success('Notifikasi global RapCash aktif dan siap digunakan.', 'Toast Aktif')"
+                        <a
+                            href="{{ route('wallets.index') }}"
+                            class="glass-pill inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
                         >
-                            Uji Toast Notifikasi
-                        </x-secondary-button>
+                            <span>Kelola Dompet</span>
+                        </a>
 
-                        <x-primary-button
-                            type="button"
-                            x-data
-                            @click="$dispatch('open-modal', 'quick-add-transaction')"
+                        <a
+                            href="{{ route('transactions.index') }}"
+                            class="glass-pill inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
                         >
-                            Buka Quick Add
-                        </x-primary-button>
+                            <span>Riwayat Transaksi</span>
+                        </a>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card rounded-2xl p-5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-medium text-emerald-900/70 dark:text-emerald-100/75">Pemasukan Bulan Ini</span>
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" aria-hidden="true">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <!-- 2 Kartu Mini Ringkasan Bulan Ini -->
+            <section aria-label="Ringkasan bulan {{ $currentMonthLabel }}" class="grid gap-4 sm:grid-cols-2">
+                <article class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
+                                Pemasukan Bulan Ini
+                            </h2>
+                            <p class="mt-0.5 text-xs text-emerald-900/55 dark:text-emerald-200/60">
+                                {{ $currentMonthLabel }}
+                            </p>
+                        </div>
+
+                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" aria-hidden="true">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6" />
                             </svg>
                         </span>
                     </div>
-                    <p class="tabular-nums-money mt-3 font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                        {{ Auth::user()->currency ?? 'IDR' }} 0
-                    </p>
-                </div>
 
-                <div class="glass-card rounded-2xl p-5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-medium text-emerald-900/70 dark:text-emerald-100/75">Pengeluaran Bulan Ini</span>
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300" aria-hidden="true">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <p class="tabular-nums-money mt-4 font-mono text-2xl font-bold tracking-tight text-emerald-600 sm:text-3xl dark:text-emerald-400">
+                        <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($monthlySummary['income'], $currency) }}</span>
+                        <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
+                    </p>
+                </article>
+
+                <article class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
+                                Pengeluaran Bulan Ini
+                            </h2>
+                            <p class="mt-0.5 text-xs text-emerald-900/55 dark:text-emerald-200/60">
+                                {{ $currentMonthLabel }}
+                            </p>
+                        </div>
+
+                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-700 dark:text-rose-300" aria-hidden="true">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l6-6m-6 6l-6-6" />
                             </svg>
                         </span>
                     </div>
-                    <p class="tabular-nums-money mt-3 font-mono text-2xl font-bold text-rose-600 dark:text-rose-400">
-                        {{ Auth::user()->currency ?? 'IDR' }} 0
-                    </p>
-                </div>
 
-                <div class="glass-card rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-medium text-emerald-900/70 dark:text-emerald-100/75">Transfer Antar Dompet</span>
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300" aria-hidden="true">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
-                            </svg>
-                        </span>
-                    </div>
-                    <p class="tabular-nums-money mt-3 font-mono text-2xl font-bold text-sky-600 dark:text-sky-400">
-                        0 Transaksi
+                    <p class="tabular-nums-money mt-4 font-mono text-2xl font-bold tracking-tight text-rose-600 sm:text-3xl dark:text-rose-400">
+                        <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($monthlySummary['expense'], $currency) }}</span>
+                        <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
                     </p>
-                </div>
-            </div>
+                </article>
+            </section>
+
+            <!-- Grafik Arus Kas & Donut Pengeluaran Kategori -->
+            <section aria-label="Visualisasi arus kas dan kategori pengeluaran" class="grid gap-6 lg:grid-cols-12">
+                <!-- Grafik Arus Kas (Mingguan / Bulanan) -->
+                <article class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
+                                Grafik Arus Kas
+                            </h2>
+                            <p class="mt-0.5 text-xs text-emerald-900/65 dark:text-emerald-200/70" x-text="cashflowPeriod === 'weekly' ? 'Perbandingan pemasukan dan pengeluaran 7 hari terakhir' : 'Perbandingan pemasukan dan pengeluaran 6 bulan terakhir'"></p>
+                        </div>
+
+                        <div role="tablist" aria-label="Periode grafik arus kas" class="glass-pill inline-flex items-center gap-1 rounded-full p-1">
+                            <button
+                                type="button"
+                                role="tab"
+                                :aria-selected="(cashflowPeriod === 'weekly').toString()"
+                                @click="setCashflowPeriod('weekly')"
+                                :class="cashflowPeriod === 'weekly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
+                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                Mingguan
+                            </button>
+
+                            <button
+                                type="button"
+                                role="tab"
+                                :aria-selected="(cashflowPeriod === 'monthly').toString()"
+                                @click="setCashflowPeriod('monthly')"
+                                :class="cashflowPeriod === 'monthly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
+                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                Bulanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex-1">
+                        <div x-show="hasCashflowData()" class="relative h-64 w-full sm:h-72">
+                            <canvas
+                                x-ref="cashflowCanvas"
+                                role="img"
+                                aria-label="Grafik batang perbandingan pemasukan dan pengeluaran"
+                            ></canvas>
+                        </div>
+
+                        <div x-cloak x-show="!hasCashflowData()" class="flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-950/15 px-6 text-center sm:h-72 dark:border-white/15">
+                            <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-50">
+                                Belum ada arus kas pada periode ini
+                            </p>
+                            <p class="mt-1 max-w-sm text-xs text-emerald-900/70 dark:text-emerald-200/70">
+                                Catat pemasukan atau pengeluaran untuk melihat tren arus kas secara visual.
+                            </p>
+                            <button
+                                type="button"
+                                @click="$dispatch('open-modal', 'quick-add-transaction')"
+                                class="btn-glass-primary mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                Catat Transaksi
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Donut Chart Pengeluaran per Kategori -->
+                <article class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+                    <div>
+                        <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
+                            Pengeluaran per Kategori
+                        </h2>
+                        <p class="mt-0.5 text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                            Komposisi pengeluaran {{ $currentMonthLabel }}
+                        </p>
+                    </div>
+
+                    @if (count($expenseByCategory) > 0)
+                        <div class="mt-5 flex flex-1 flex-col justify-between gap-5">
+                            <div class="relative mx-auto h-48 w-48 shrink-0">
+                                <canvas
+                                    x-ref="categoryDonutCanvas"
+                                    role="img"
+                                    aria-label="Diagram donat komposisi pengeluaran per kategori bulan ini"
+                                ></canvas>
+
+                                <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+                                    <span class="text-[11px] font-medium text-emerald-900/65 dark:text-emerald-200/70">
+                                        Total Keluar
+                                    </span>
+                                    <span class="tabular-nums-money mt-0.5 max-w-full truncate font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50">
+                                        <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($monthlySummary['expense'], $currency) }}</span>
+                                        <span x-cloak x-show="hideBalances">•••••</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <ul role="list" class="divide-y divide-emerald-950/10 text-xs dark:divide-white/10">
+                                @foreach ($expenseByCategory as $catItem)
+                                    <li class="flex items-center justify-between gap-3 py-2">
+                                        <div class="flex min-w-0 items-center gap-2.5">
+                                            <span
+                                                class="h-2.5 w-2.5 shrink-0 rounded-full"
+                                                style="background-color: {{ $catItem['color'] }};"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span class="truncate font-medium text-emerald-950 dark:text-emerald-50">
+                                                {{ $catItem['name'] }}
+                                            </span>
+                                        </div>
+
+                                        <div class="flex shrink-0 items-center gap-2.5">
+                                            <span class="tabular-nums-money font-mono text-[11px] text-emerald-900/65 dark:text-emerald-200/70">
+                                                {{ number_format($catItem['percentage'], 1, ',', '.') }}%
+                                            </span>
+                                            <span class="tabular-nums-money font-mono font-semibold text-emerald-950 dark:text-emerald-50">
+                                                <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($catItem['amount'], $currency) }}</span>
+                                                <span x-cloak x-show="hideBalances">••••</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @else
+                        <div class="mt-5 flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-950/15 px-6 text-center dark:border-white/15">
+                            <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-50">
+                                Belum ada pengeluaran bulan ini
+                            </p>
+                            <p class="mt-1 max-w-xs text-xs text-emerald-900/70 dark:text-emerald-200/70">
+                                Komposisi pengeluaran per kategori akan muncul setelah transaksi pengeluaran dicatat pada {{ $currentMonthLabel }}.
+                            </p>
+                        </div>
+                    @endif
+                </article>
+            </section>
+
+            <!-- Daftar Transaksi Terakhir -->
+            <section class="glass-card overflow-hidden rounded-3xl" aria-labelledby="recent-transactions-heading">
+                <header class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950/10 px-5 py-4 sm:px-6 dark:border-white/10">
+                    <div>
+                        <h2 id="recent-transactions-heading" class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
+                            Transaksi Terakhir
+                        </h2>
+                        <p class="mt-0.5 text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                            Menampilkan hingga 8 aktivitas keuangan terbaru.
+                        </p>
+                    </div>
+
+                    <a
+                        href="{{ route('transactions.index') }}"
+                        class="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200 dark:hover:text-emerald-50"
+                    >
+                        <span>Lihat Semua</span>
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </header>
+
+                @if ($recentTransactions->isEmpty())
+                    <div class="px-6 py-10 text-center">
+                        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                            <x-nav-icon name="transactions" class="h-6 w-6" />
+                        </div>
+                        <h3 class="mt-4 font-display text-base font-bold text-emerald-950 dark:text-emerald-50">
+                            Belum ada transaksi tercatat
+                        </h3>
+                        <p class="mx-auto mt-1 max-w-md text-sm text-emerald-900/70 dark:text-emerald-100/70">
+                            Mulai catat pemasukan, pengeluaran harian, atau transfer antar dompet Anda.
+                        </p>
+                        <div class="mt-5">
+                            <button
+                                type="button"
+                                @click="$dispatch('open-modal', 'quick-add-transaction')"
+                                class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                Catat Transaksi Pertama
+                            </button>
+                        </div>
+                    </div>
+                @else
+                    <ul role="list" class="divide-y divide-emerald-950/10 dark:divide-white/10">
+                        @foreach ($recentTransactions as $tx)
+                            @php
+                                $isTransfer = $tx->type === TransactionType::Transfer;
+                                $isIncome = $tx->type === TransactionType::Income;
+                                $safeColor = $isTransfer
+                                    ? '#0EA5E9'
+                                    : RapCashCatalog::safeHexColor($tx->category?->color);
+                                $iconName = $isTransfer
+                                    ? 'transfer'
+                                    : ($tx->category?->icon ?: 'tag');
+                                $primaryTitle = $tx->note
+                                    ?: ($isTransfer ? 'Transfer Antar Dompet' : ($tx->category?->name ?? 'Tanpa Kategori'));
+                                $amountPrefix = $isTransfer ? '⇄ ' : ($isIncome ? '+' : '-');
+                                $amountColorClass = $isTransfer
+                                    ? 'text-sky-600 dark:text-sky-400'
+                                    : ($isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+
+                                $dateStr = $tx->transaction_date->toDateString();
+                                $dateObj = $tx->transaction_date->copy()->locale('id');
+                                $shortDate = match ($dateStr) {
+                                    $todayStr => 'Hari ini',
+                                    $yesterdayStr => 'Kemarin',
+                                    default => $dateObj->translatedFormat('d M Y'),
+                                };
+
+                                $walletLabel = $isTransfer
+                                    ? ($tx->wallet?->name ?? 'Dompet Dihapus').' → '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
+                                    : ($tx->wallet?->name ?? 'Dompet Dihapus');
+
+                                $txPayload = [
+                                    'id' => $tx->id,
+                                    'type' => $tx->type->value,
+                                    'typeLabel' => $tx->type->label(),
+                                    'wallet_id' => $tx->wallet_id,
+                                    'target_wallet_id' => $tx->target_wallet_id,
+                                    'category_id' => $tx->category_id,
+                                    'categoryName' => $tx->category?->name ?? 'Tanpa Kategori',
+                                    'amount' => (float) $tx->amount,
+                                    'amountPrefix' => $amountPrefix,
+                                    'formattedAmount' => RapCashCatalog::formatMoney($tx->amount, $currency),
+                                    'transaction_date' => $dateStr,
+                                    'formattedDate' => $dateObj->translatedFormat('l, d F Y'),
+                                    'note' => $tx->note ?? '',
+                                    'summaryTitle' => $primaryTitle,
+                                    'walletLabel' => $walletLabel,
+                                ];
+                            @endphp
+
+                            <li class="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-emerald-950/[0.02] sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:hover:bg-white/[0.02]">
+                                <div class="flex min-w-0 items-center gap-3.5">
+                                    <span
+                                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
+                                        style="background-color: {{ $safeColor }}1A; border-color: {{ $safeColor }}38; color: {{ $safeColor }};"
+                                    >
+                                        @if ($isTransfer)
+                                            <x-nav-icon name="transactions" class="h-5 w-5" />
+                                        @else
+                                            <x-financial-icon :name="$iconName" class="h-5 w-5" />
+                                        @endif
+                                    </span>
+
+                                    <div class="min-w-0 flex-1">
+                                        <p class="truncate text-sm font-semibold text-emerald-950 dark:text-emerald-50">
+                                            {{ $primaryTitle }}
+                                        </p>
+
+                                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                                            <span>{{ $shortDate }}</span>
+                                            <span aria-hidden="true">•</span>
+                                            @if (! $isTransfer)
+                                                <span class="font-medium">{{ $tx->category?->name ?? 'Tanpa Kategori' }}</span>
+                                                <span aria-hidden="true">•</span>
+                                            @endif
+                                            <span class="inline-flex items-center rounded-full bg-emerald-950/[0.05] px-2 py-0.5 text-[11px] font-medium dark:bg-white/[0.07]">
+                                                {{ $walletLabel }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3 sm:justify-end">
+                                    <p class="tabular-nums-money font-mono text-sm font-bold sm:text-base {{ $amountColorClass }}">
+                                        <span x-show="!hideBalances">{{ $amountPrefix }}{{ RapCashCatalog::formatMoney($tx->amount, $currency) }}</span>
+                                        <span x-cloak x-show="hideBalances">{{ $currency }} •••••</span>
+                                    </p>
+
+                                    <div class="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            @click="$dispatch('open-transaction-detail', @js($txPayload))"
+                                            aria-label="Lihat detail transaksi {{ $primaryTitle }}"
+                                            class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                        >
+                                            Detail
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            @click="$dispatch('open-transaction-edit', @js($txPayload))"
+                                            aria-label="Edit transaksi {{ $primaryTitle }}"
+                                            class="glass-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 transition hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                        >
+                                            Ubah
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
         </div>
     </div>
+
+    @include('dashboard.partials.transaction-detail-modal')
+    @include('transactions.partials.transaction-edit-modal')
+    @include('transactions.partials.delete-transaction-modal')
 </x-app-layout>

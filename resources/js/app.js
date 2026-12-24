@@ -338,6 +338,135 @@ Alpine.data('transactionForm', (config = {}) => ({
     },
 }));
 
+const PRIVACY_STORAGE_KEY = 'rapcash-hide-balances';
+
+Alpine.data('dashboardAnalytics', (config = {}) => ({
+    currency: config.currency || 'IDR',
+    cashflow: config.cashflow || { weekly: { labels: [], tooltips: [], income: [], expense: [], hasData: false }, monthly: { labels: [], tooltips: [], income: [], expense: [], hasData: false } },
+    expenseCategories: Array.isArray(config.expenseCategories) ? config.expenseCategories : [],
+    cashflowPeriod: 'weekly',
+    hideBalances: false,
+    cashflowChart: null,
+    donutChart: null,
+    chartModule: null,
+
+    init() {
+        try {
+            this.hideBalances = localStorage.getItem(PRIVACY_STORAGE_KEY) === '1';
+        } catch {
+            this.hideBalances = false;
+        }
+
+        this.$watch('$store.theme.dark', (isDark) => {
+            if (this.chartModule) {
+                this.chartModule.applyChartTheme(this.cashflowChart, this.donutChart, isDark);
+            }
+        });
+
+        this.$nextTick(() => {
+            this.mountCharts();
+        });
+    },
+
+    get isDark() {
+        return Boolean(Alpine.store('theme')?.dark);
+    },
+
+    getActiveSeries() {
+        return this.cashflow?.[this.cashflowPeriod] || { labels: [], tooltips: [], income: [], expense: [], hasData: false };
+    },
+
+    hasCashflowData() {
+        return Boolean(this.getActiveSeries().hasData);
+    },
+
+    hasCategoryData() {
+        return this.expenseCategories.length > 0;
+    },
+
+    togglePrivacy() {
+        this.hideBalances = !this.hideBalances;
+        try {
+            localStorage.setItem(PRIVACY_STORAGE_KEY, this.hideBalances ? '1' : '0');
+        } catch {
+            // Ignore storage restriction
+        }
+
+        if (this.cashflowChart) {
+            this.cashflowChart.update('none');
+        }
+    },
+
+    setCashflowPeriod(period) {
+        if (period !== 'weekly' && period !== 'monthly') {
+            return;
+        }
+
+        this.cashflowPeriod = period;
+        const series = this.getActiveSeries();
+
+        if (!this.cashflowChart) {
+            if (series.hasData) {
+                this.$nextTick(() => this.mountCashflowChart());
+            }
+            return;
+        }
+
+        this.cashflowChart.data.labels = series.labels;
+        this.cashflowChart.data.datasets[0].data = series.income;
+        this.cashflowChart.data.datasets[1].data = series.expense;
+        this.cashflowChart.update();
+    },
+
+    async mountCharts() {
+        const needsCashflow = this.cashflow?.weekly?.hasData || this.cashflow?.monthly?.hasData;
+        const needsDonut = this.hasCategoryData();
+
+        if (!needsCashflow && !needsDonut) {
+            return;
+        }
+
+        try {
+            this.chartModule = await import('./charts/dashboard-charts.js');
+            if (this.hasCashflowData()) {
+                this.mountCashflowChart();
+            }
+            if (needsDonut && this.$refs.categoryDonutCanvas) {
+                this.donutChart = this.chartModule.createCategoryDonutChart(
+                    this.$refs.categoryDonutCanvas,
+                    this.expenseCategories,
+                    this
+                );
+            }
+        } catch {
+            // Keep graceful DOM fallback if canvas initialization fails
+        }
+    },
+
+    mountCashflowChart() {
+        if (!this.chartModule || !this.$refs.cashflowCanvas || this.cashflowChart) {
+            return;
+        }
+
+        this.cashflowChart = this.chartModule.createCashflowChart(
+            this.$refs.cashflowCanvas,
+            this.getActiveSeries(),
+            this
+        );
+    },
+
+    destroy() {
+        if (this.cashflowChart) {
+            this.cashflowChart.destroy();
+            this.cashflowChart = null;
+        }
+        if (this.donutChart) {
+            this.donutChart.destroy();
+            this.donutChart = null;
+        }
+    },
+}));
+
 Alpine.start();
 
 function supportsWebGL() {
