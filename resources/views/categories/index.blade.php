@@ -6,7 +6,7 @@
 <x-app-layout title="Manajemen Kategori - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Manajemen Kategori
                 </h1>
@@ -19,7 +19,7 @@
                 type="button"
                 x-data
                 @click="$dispatch('open-category-create')"
-                class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
+                class="btn-glass-primary inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
@@ -48,14 +48,14 @@
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
             <!-- Liquid Glass Filter Switcher -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div role="tablist" aria-label="Filter tipe kategori" class="glass-surface inline-flex flex-wrap items-center gap-1 rounded-full p-1">
+                <div role="tablist" aria-label="Filter tipe kategori" class="glass-surface inline-flex max-w-full flex-wrap items-center gap-1 rounded-3xl p-1 sm:rounded-full">
                     <button
                         type="button"
                         role="tab"
                         :aria-selected="(activeType === 'all').toString()"
                         @click="activeType = 'all'"
                         :class="activeType === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        class="min-h-11 rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Semua ({{ $categories->count() }})
                     </button>
@@ -66,7 +66,7 @@
                         :aria-selected="(activeType === 'expense').toString()"
                         @click="activeType = 'expense'"
                         :class="activeType === 'expense' ? 'bg-rose-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                        class="min-h-11 rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
                         Pengeluaran ({{ $categories->where('type', CategoryType::Expense)->count() }})
                     </button>
@@ -77,7 +77,7 @@
                         :aria-selected="(activeType === 'income').toString()"
                         @click="activeType = 'income'"
                         :class="activeType === 'income' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                        class="rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        class="min-h-11 rounded-full px-4 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Pemasukan ({{ $categories->where('type', CategoryType::Income)->count() }})
                     </button>
@@ -120,7 +120,7 @@
                         </button>
                     </div>
                 @else
-                    <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3.5">
                         @foreach ($customCategories as $category)
                             @php
                                 $safeColor = RapCashCatalog::safeHexColor($category->color);
@@ -138,9 +138,9 @@
                             <article
                                 x-show="activeType === 'all' || activeType === '{{ $category->type->value }}'"
                                 x-transition.opacity.duration.150ms
-                                class="glass-card flex items-center justify-between gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5"
+                                class="glass-card flex min-w-0 items-center justify-between gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5"
                             >
-                                <div class="flex items-center gap-3 min-w-0">
+                                <div class="flex min-w-0 items-center gap-3">
                                     <span
                                         class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
                                         style="background-color: {{ $safeColor }}1A; border-color: {{ $safeColor }}3D; color: {{ $safeColor }};"
@@ -168,7 +168,7 @@
                                         type="button"
                                         @click="$dispatch('open-category-edit', @js($categoryData))"
                                         aria-label="Ubah kategori {{ $category->name }}"
-                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                        class="tonal-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-9 sm:w-9 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.86 4.49a2.1 2.1 0 012.97 2.97L7.5 19.79 3 21l1.21-4.5L16.86 4.49z" />
@@ -179,7 +179,7 @@
                                         type="button"
                                         @click="$dispatch('open-category-delete', @js($categoryData))"
                                         aria-label="Hapus kategori {{ $category->name }}"
-                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                                        class="tonal-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:h-9 sm:w-9 dark:text-rose-400"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />
@@ -243,7 +243,7 @@
                         Belum ada kategori bawaan sistem.
                     </p>
                 @else
-                    <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-2.5">
                         @foreach ($defaultCategories as $category)
                             @php
                                 $safeColor = RapCashCatalog::safeHexColor($category->color);
@@ -253,7 +253,7 @@
                             <article
                                 x-show="activeType === 'all' || activeType === '{{ $category->type->value }}'"
                                 x-transition.opacity.duration.150ms
-                                class="flex items-center justify-between gap-3 rounded-2xl bg-emerald-950/[0.03] p-3 dark:bg-white/[0.04]"
+                                class="flex min-w-0 items-center justify-between gap-3 rounded-2xl bg-emerald-950/[0.03] p-3 dark:bg-white/[0.04]"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span

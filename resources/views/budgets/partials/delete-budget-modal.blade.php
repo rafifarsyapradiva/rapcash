@@ -38,12 +38,12 @@
             Menghapus anggaran ini tidak akan menghapus transaksi pengeluaran yang sudah tercatat.
         </p>
 
-        <div class="mt-6 flex justify-end gap-2.5">
-            <x-secondary-button @click="$dispatch('close-modal', 'delete-budget-modal')">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-2.5">
+            <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'delete-budget-modal')">
                 Batal
             </x-secondary-button>
 
-            <x-danger-button>
+            <x-danger-button class="w-full sm:w-auto">
                 Hapus Anggaran
             </x-danger-button>
         </div>

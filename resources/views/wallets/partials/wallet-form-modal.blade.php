@@ -53,7 +53,7 @@
         <input type="hidden" name="color" :value="color">
 
         <div class="flex items-start justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h2 id="wallet-form-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     <span x-text="mode === 'edit' ? 'Ubah Informasi Dompet' : 'Tambah Dompet Baru'"></span>
                 </h2>
@@ -66,7 +66,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'wallet-form-modal')"
                 aria-label="Tutup modal dompet"
-                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -97,7 +97,7 @@
                 <div class="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     @foreach ($walletTypes as $walletType)
                         <label
-                            class="flex cursor-pointer items-center justify-center rounded-2xl border px-3 py-2 text-xs font-semibold transition focus-within:ring-2 focus-within:ring-emerald-500"
+                            class="flex min-h-11 cursor-pointer items-center justify-center rounded-2xl border px-3 py-2 text-xs font-semibold transition focus-within:ring-2 focus-within:ring-emerald-500"
                             :class="type === '{{ $walletType->value }}' ? 'border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'border-emerald-950/10 bg-white/50 text-emerald-900/75 hover:border-emerald-500/35 dark:border-white/10 dark:bg-emerald-950/35 dark:text-emerald-100/75'"
                         >
                             <input type="radio" name="type" value="{{ $walletType->value }}" x-model="type" class="sr-only">
@@ -151,7 +151,7 @@
             <!-- Pilihan Warna -->
             <div>
                 <span class="block text-sm font-medium text-emerald-950/90 dark:text-emerald-100/90">Warna Kartu</span>
-                <div class="mt-2 flex flex-wrap items-center gap-2.5">
+                <div class="mt-2 flex flex-wrap items-center gap-2">
                     @foreach ($colorPalette as $hex => $colorName)
                         <button
                             type="button"
@@ -160,7 +160,7 @@
                             aria-label="Pilih warna {{ $colorName }}"
                             title="{{ $colorName }}"
                             style="background-color: {{ $hex }};"
-                            class="relative inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-white shadow-sm transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-950"
+                            class="relative inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-white shadow-sm transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-9 sm:w-9 dark:border-emerald-950"
                             :class="color === '{{ $hex }}' ? 'ring-2 ring-emerald-950 ring-offset-2 dark:ring-white dark:ring-offset-emerald-950' : 'opacity-85 hover:opacity-100'"
                         >
                             <svg x-show="color === '{{ $hex }}'" class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -173,12 +173,12 @@
             </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
-            <x-secondary-button @click="$dispatch('close-modal', 'wallet-form-modal')">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
+            <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'wallet-form-modal')">
                 Batal
             </x-secondary-button>
 
-            <x-primary-button>
+            <x-primary-button class="w-full sm:w-auto">
                 <span x-text="mode === 'edit' ? 'Simpan Perubahan' : 'Simpan Dompet'"></span>
             </x-primary-button>
         </div>

@@ -24,7 +24,7 @@
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="text-sm font-medium text-emerald-900/75 underline hover:text-emerald-700 focus:outline-none dark:text-emerald-200/80 dark:hover:text-emerald-200">
+            <button type="submit" class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-emerald-900/75 underline hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200/80 dark:hover:text-emerald-200">
                 Keluar
             </button>
         </form>

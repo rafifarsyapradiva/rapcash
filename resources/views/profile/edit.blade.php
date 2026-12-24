@@ -15,7 +15,7 @@
         </div>
     </x-slot>
 
-    <div class="py-8 pb-16">
+    <div class="py-6 sm:py-8">
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
             <div class="glass-card rounded-3xl p-6 sm:p-8">
                 <div class="max-w-2xl">

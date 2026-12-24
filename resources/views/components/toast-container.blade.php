@@ -95,7 +95,7 @@
                 type="button"
                 @click="$store.toast.dismiss(toast.id)"
                 aria-label="Tutup notifikasi"
-                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-emerald-900/60 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200/70 dark:hover:bg-white/10 dark:hover:text-emerald-50"
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/60 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-9 sm:w-9 dark:text-emerald-200/70 dark:hover:bg-white/10 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

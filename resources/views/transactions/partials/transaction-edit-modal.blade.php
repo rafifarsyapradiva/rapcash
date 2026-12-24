@@ -33,7 +33,7 @@
         <input type="hidden" name="redirect_to" value="{{ request()->getRequestUri() }}">
 
         <div class="flex items-start justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h2 id="transaction-edit-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     Ubah Transaksi
                 </h2>
@@ -46,7 +46,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'transaction-edit-modal')"
                 aria-label="Tutup modal ubah transaksi"
-                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -56,14 +56,14 @@
 
         <div class="mt-4 space-y-4">
             <!-- Type Switcher -->
-            <div role="tablist" aria-label="Tipe transaksi" class="grid grid-cols-3 gap-1.5 rounded-full border border-emerald-950/10 bg-emerald-950/[0.04] p-1 dark:border-white/10 dark:bg-white/[0.04]">
+            <div role="tablist" aria-label="Tipe transaksi" class="grid grid-cols-3 gap-1 rounded-full border border-emerald-950/10 bg-emerald-950/[0.04] p-1 dark:border-white/10 dark:bg-white/[0.04]">
                 <button
                     type="button"
                     role="tab"
                     :aria-selected="(type === 'expense').toString()"
                     @click="setType('expense')"
                     :class="type === 'expense' ? 'bg-rose-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                    class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                    class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                 >
                     Pengeluaran
                 </button>
@@ -74,7 +74,7 @@
                     :aria-selected="(type === 'income').toString()"
                     @click="setType('income')"
                     :class="type === 'income' ? 'bg-emerald-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                    class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 >
                     Pemasukan
                 </button>
@@ -85,7 +85,7 @@
                     :aria-selected="(type === 'transfer').toString()"
                     @click="setType('transfer')"
                     :class="type === 'transfer' ? 'bg-sky-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                    class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                    class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 >
                     Transfer
                 </button>
@@ -126,8 +126,8 @@
             </div>
 
             <div x-show="type === 'transfer'" x-cloak class="space-y-2.5">
-                <div class="grid gap-2.5 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-                    <div>
+                <div class="grid grid-cols-1 gap-2.5 md:grid-cols-[1fr_auto_1fr] md:items-end">
+                    <div class="min-w-0">
                         <x-input-label for="edit_source_wallet" value="Dompet Asal" />
                         <select id="edit_source_wallet" name="wallet_id" :disabled="type !== 'transfer'" x-model="walletId" class="glass-input mt-1">
                             @foreach ($walletsPayload as $wallet)
@@ -143,7 +143,7 @@
                             type="button"
                             @click="swapWallets()"
                             aria-label="Tukar dompet asal dan tujuan"
-                            class="tonal-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-sky-600 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
+                            class="tonal-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-sky-600 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
@@ -151,7 +151,7 @@
                         </button>
                     </div>
 
-                    <div>
+                    <div class="min-w-0">
                         <x-input-label for="edit_target_wallet" value="Dompet Tujuan" />
                         <select id="edit_target_wallet" name="target_wallet_id" :disabled="type !== 'transfer'" x-model="targetWalletId" class="glass-input mt-1">
                             @foreach ($walletsPayload as $wallet)
@@ -169,7 +169,7 @@
             <!-- Category Picker -->
             <div x-show="type !== 'transfer'">
                 <span class="block text-sm font-medium text-emerald-950/90 dark:text-emerald-100/90">Kategori</span>
-                <div class="mt-1.5 grid max-h-40 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3">
+                <div class="mt-1.5 grid max-h-40 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
                     @foreach ($categoriesPayload as $category)
                         <button
                             type="button"
@@ -179,7 +179,7 @@
                             :class="categoryId === '{{ $category['id'] }}'
                                 ? 'border-emerald-500 bg-emerald-500/15 text-emerald-950 ring-1 ring-emerald-500/35 dark:text-emerald-50'
                                 : 'border-emerald-950/10 bg-white/60 text-emerald-900/80 hover:border-emerald-500/35 dark:border-white/10 dark:bg-emerald-950/40 dark:text-emerald-100/80'"
-                            class="flex min-h-[42px] items-center gap-2 rounded-2xl border px-2.5 py-2 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            class="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl border px-2 py-1.5 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
                             <span
                                 class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl"
@@ -187,7 +187,7 @@
                             >
                                 <x-financial-icon :name="$category['icon']" class="h-4 w-4" />
                             </span>
-                            <span class="truncate">{{ $category['name'] }}</span>
+                            <span class="min-w-0 leading-tight break-words">{{ $category['name'] }}</span>
                         </button>
                     @endforeach
                 </div>
@@ -195,8 +195,8 @@
             </div>
 
             <!-- Date & Note -->
-            <div class="grid gap-3 sm:grid-cols-2">
-                <div>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div class="min-w-0">
                     <x-input-label for="edit_transaction_date" value="Tanggal" />
                     <input
                         id="edit_transaction_date"
@@ -209,7 +209,7 @@
                     <x-input-error :messages="$updateErrors->get('transaction_date')" class="mt-1" />
                 </div>
 
-                <div>
+                <div class="min-w-0">
                     <x-input-label for="edit_transaction_note" value="Catatan (Opsional)" />
                     <input
                         id="edit_transaction_note"
@@ -225,12 +225,12 @@
             </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
-            <x-secondary-button @click="$dispatch('close-modal', 'transaction-edit-modal')">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
+            <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'transaction-edit-modal')">
                 Batal
             </x-secondary-button>
 
-            <x-primary-button x-bind:disabled="!canSubmit()">
+            <x-primary-button class="w-full sm:w-auto" x-bind:disabled="!canSubmit()">
                 Simpan Perubahan
             </x-primary-button>
         </div>

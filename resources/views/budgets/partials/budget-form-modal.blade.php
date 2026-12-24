@@ -38,7 +38,7 @@
         <input type="hidden" name="amount_limit" :value="rawAmount">
 
         <div class="flex items-start justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h2 id="budget-form-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     <span x-text="mode === 'edit' ? 'Ubah Batas Anggaran' : 'Tambah Anggaran Bulanan'"></span>
                 </h2>
@@ -51,7 +51,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'budget-form-modal')"
                 aria-label="Tutup modal anggaran"
-                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -128,7 +128,7 @@
                         <button
                             type="button"
                             @click="addQuickAmount({{ $preset }})"
-                            class="tonal-pill rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-300"
+                            class="tonal-pill min-h-11 rounded-full px-3 py-1 font-mono text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:min-h-8 sm:px-2.5 dark:text-emerald-100/85 dark:hover:text-emerald-300"
                         >
                             +{{ $label }}
                         </button>
@@ -139,12 +139,12 @@
             </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
-            <x-secondary-button @click="$dispatch('close-modal', 'budget-form-modal')">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
+            <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'budget-form-modal')">
                 Batal
             </x-secondary-button>
 
-            <x-primary-button x-bind:disabled="!canSubmit()">
+            <x-primary-button class="w-full sm:w-auto" x-bind:disabled="!canSubmit()">
                 <span x-text="mode === 'edit' ? 'Simpan Perubahan' : 'Simpan Anggaran'"></span>
             </x-primary-button>
         </div>

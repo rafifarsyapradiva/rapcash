@@ -28,7 +28,7 @@
 <x-app-layout title="Beranda Keuangan - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Beranda Keuangan
                 </h1>
@@ -41,7 +41,7 @@
                 type="button"
                 x-data
                 @click="$dispatch('open-modal', 'quick-add-transaction')"
-                class="btn-glass-primary hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:inline-flex dark:focus-visible:ring-offset-emerald-950"
+                class="btn-glass-primary hidden min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:inline-flex dark:focus-visible:ring-offset-emerald-950"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
@@ -74,7 +74,7 @@
                                 @click="togglePrivacy()"
                                 :aria-pressed="hideBalances.toString()"
                                 :aria-label="hideBalances ? 'Tampilkan nominal saldo' : 'Sembunyikan nominal saldo'"
-                                class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/35 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/35 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                             >
                                 <svg x-show="!hideBalances" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
@@ -86,7 +86,7 @@
                             </button>
                         </div>
 
-                        <p class="tabular-nums-money mt-2 font-mono text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl dark:text-emerald-50">
+                        <p class="tabular-nums-money mt-2 break-words font-mono text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl dark:text-emerald-50">
                             <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($totalBalance, $currency) }}</span>
                             <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
                         </p>
@@ -97,10 +97,10 @@
                                     @php
                                         $walletColor = RapCashCatalog::safeHexColor($wallet->color);
                                     @endphp
-                                    <span class="tonal-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-emerald-950 dark:text-emerald-50">
+                                    <span class="tonal-pill inline-flex max-w-full min-w-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-emerald-950 dark:text-emerald-50">
                                         <span class="h-2 w-2 shrink-0 rounded-full" style="background-color: {{ $walletColor }};" aria-hidden="true"></span>
                                         <span class="max-w-[120px] truncate">{{ $wallet->name }}</span>
-                                        <span class="tabular-nums-money font-mono font-semibold text-emerald-900/80 dark:text-emerald-200/85">
+                                        <span class="tabular-nums-money shrink-0 font-mono font-semibold text-emerald-900/80 dark:text-emerald-200/85">
                                             <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($wallet->balance, $currency) }}</span>
                                             <span x-cloak x-show="hideBalances">••••</span>
                                         </span>
@@ -110,7 +110,7 @@
                                 @if ($wallets->count() > 4)
                                     <a
                                         href="{{ route('wallets.index') }}"
-                                        class="tonal-pill inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:border-emerald-500/40 dark:text-emerald-300"
+                                        class="tonal-pill inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:border-emerald-500/40 sm:min-h-8 dark:text-emerald-300"
                                     >
                                         +{{ $wallets->count() - 4 }} dompet lainnya
                                     </a>
@@ -126,14 +126,14 @@
                     <div class="flex flex-wrap items-center gap-2.5">
                         <a
                             href="{{ route('wallets.index') }}"
-                            class="tonal-pill inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
+                            class="tonal-pill inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
                         >
                             <span>Kelola Dompet</span>
                         </a>
 
                         <a
                             href="{{ route('transactions.index') }}"
-                            class="tonal-pill inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
+                            class="tonal-pill inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-emerald-900 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100 dark:hover:text-emerald-50"
                         >
                             <span>Riwayat Transaksi</span>
                         </a>
@@ -143,9 +143,9 @@
 
             <!-- 2 Kartu Mini Ringkasan Bulan Ini -->
             <section aria-label="Ringkasan bulan {{ $currentMonthLabel }}" class="grid gap-4 sm:grid-cols-2">
-                <article class="glass-card rounded-2xl p-5 sm:p-6">
+                <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
                                 Pemasukan Bulan Ini
                             </h2>
@@ -161,15 +161,15 @@
                         </span>
                     </div>
 
-                    <p class="tabular-nums-money mt-4 font-mono text-2xl font-bold tracking-tight text-emerald-600 sm:text-3xl dark:text-emerald-400">
+                    <p class="tabular-nums-money mt-4 break-words font-mono text-2xl font-bold tracking-tight text-emerald-600 sm:text-3xl dark:text-emerald-400">
                         <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($monthlySummary['income'], $currency) }}</span>
                         <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
                     </p>
                 </article>
 
-                <article class="glass-card rounded-2xl p-5 sm:p-6">
+                <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="text-sm font-medium text-emerald-900/75 dark:text-emerald-100/75">
                                 Pengeluaran Bulan Ini
                             </h2>
@@ -185,7 +185,7 @@
                         </span>
                     </div>
 
-                    <p class="tabular-nums-money mt-4 font-mono text-2xl font-bold tracking-tight text-rose-600 sm:text-3xl dark:text-rose-400">
+                    <p class="tabular-nums-money mt-4 break-words font-mono text-2xl font-bold tracking-tight text-rose-600 sm:text-3xl dark:text-rose-400">
                         <span x-show="!hideBalances">{{ RapCashCatalog::formatMoney($monthlySummary['expense'], $currency) }}</span>
                         <span x-cloak x-show="hideBalances">{{ $currency }} •••••••</span>
                     </p>
@@ -195,9 +195,9 @@
             <!-- Grafik Arus Kas & Donut Pengeluaran Kategori -->
             <section aria-label="Visualisasi arus kas dan kategori pengeluaran" class="grid gap-6 lg:grid-cols-12">
                 <!-- Grafik Arus Kas (Mingguan / Bulanan) -->
-                <article class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-7">
+                <article class="glass-card flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-7">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
                                 Grafik Arus Kas
                             </h2>
@@ -211,7 +211,7 @@
                                 :aria-selected="(cashflowPeriod === 'weekly').toString()"
                                 @click="setCashflowPeriod('weekly')"
                                 :class="cashflowPeriod === 'weekly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                class="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 Mingguan
                             </button>
@@ -222,7 +222,7 @@
                                 :aria-selected="(cashflowPeriod === 'monthly').toString()"
                                 @click="setCashflowPeriod('monthly')"
                                 :class="cashflowPeriod === 'monthly' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                                class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                class="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 Bulanan
                             </button>
@@ -257,7 +257,7 @@
                 </article>
 
                 <!-- Donut Chart Pengeluaran per Kategori -->
-                <article class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+                <article class="glass-card cq-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
                     <div>
                         <h2 class="font-display text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50">
                             Pengeluaran per Kategori
@@ -268,7 +268,7 @@
                     </div>
 
                     @if (count($expenseByCategory) > 0)
-                        <div class="mt-5 flex flex-1 flex-col justify-between gap-5">
+                        <div class="cq-donut-layout mt-5 flex flex-1 flex-col justify-between gap-5">
                             <div class="relative mx-auto h-48 w-48 shrink-0">
                                 <canvas
                                     x-ref="categoryDonutCanvas"
@@ -287,7 +287,7 @@
                                 </div>
                             </div>
 
-                            <ul role="list" class="divide-y divide-emerald-950/10 text-xs dark:divide-white/10">
+                            <ul role="list" class="cq-donut-legend divide-y divide-emerald-950/10 text-xs dark:divide-white/10">
                                 @foreach ($expenseByCategory as $catItem)
                                     <li class="flex items-center justify-between gap-3 py-2">
                                         <div class="flex min-w-0 items-center gap-2.5">
@@ -363,7 +363,7 @@
 
                     <a
                         href="{{ route('budgets.index') }}"
-                        class="tonal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200 dark:hover:text-emerald-50"
+                        class="tonal-pill inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:min-h-9 dark:text-emerald-200 dark:hover:text-emerald-50"
                     >
                         <span>{{ ($budgetSummary['count'] ?? 0) > 0 ? 'Kelola Anggaran' : 'Atur Anggaran' }}</span>
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -383,7 +383,7 @@
                                     ? 'text-rose-600 dark:text-rose-400'
                                     : ($bWarning ? 'text-amber-700 dark:text-amber-300' : 'text-emerald-700 dark:text-emerald-300');
                             @endphp
-                            <div class="border-t border-emerald-950/10 pt-3.5 dark:border-white/10">
+                            <div class="min-w-0 border-t border-emerald-950/10 pt-3.5 dark:border-white/10">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex min-w-0 items-center gap-2.5">
                                         <span
@@ -443,7 +443,7 @@
 
                     <a
                         href="{{ route('transactions.index') }}"
-                        class="tonal-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200 dark:hover:text-emerald-50"
+                        class="tonal-pill inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:min-h-9 dark:text-emerald-200 dark:hover:text-emerald-50"
                     >
                         <span>Lihat Semua</span>
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -467,44 +467,54 @@
                             <button
                                 type="button"
                                 @click="$dispatch('open-modal', 'quick-add-transaction')"
-                                class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                class="btn-glass-primary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 Catat Transaksi Pertama
                             </button>
                         </div>
                     </div>
                 @else
-                    <ul role="list" class="divide-y divide-emerald-950/10 dark:divide-white/10">
-                        @foreach ($recentTransactions as $tx)
-                            @php
-                                $isTransfer = $tx->type === TransactionType::Transfer;
-                                $isIncome = $tx->type === TransactionType::Income;
-                                $safeColor = $isTransfer
-                                    ? '#0EA5E9'
-                                    : RapCashCatalog::safeHexColor($tx->category?->color);
-                                $iconName = $isTransfer
-                                    ? 'transfer'
-                                    : ($tx->category?->icon ?: 'tag');
-                                $primaryTitle = $tx->note
-                                    ?: ($isTransfer ? 'Transfer Antar Dompet' : ($tx->category?->name ?? 'Tanpa Kategori'));
-                                $amountPrefix = $isTransfer ? '' : ($isIncome ? '+' : '-');
-                                $amountColorClass = $isTransfer
-                                    ? 'text-sky-600 dark:text-sky-400'
-                                    : ($isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+                    @php
+                        $preparedRecentTransactions = $recentTransactions->map(function ($tx) use ($currency, $todayStr, $yesterdayStr) {
+                            $isTransfer = $tx->type === TransactionType::Transfer;
+                            $isIncome = $tx->type === TransactionType::Income;
+                            $safeColor = $isTransfer
+                                ? '#0EA5E9'
+                                : RapCashCatalog::safeHexColor($tx->category?->color);
+                            $iconName = $isTransfer
+                                ? 'transfer'
+                                : ($tx->category?->icon ?: 'tag');
+                            $primaryTitle = $tx->note
+                                ?: ($isTransfer ? 'Transfer Antar Dompet' : ($tx->category?->name ?? 'Tanpa Kategori'));
+                            $amountPrefix = $isTransfer ? '' : ($isIncome ? '+' : '-');
+                            $amountColorClass = $isTransfer
+                                ? 'text-sky-600 dark:text-sky-400'
+                                : ($isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
 
-                                $dateStr = $tx->transaction_date->toDateString();
-                                $dateObj = $tx->transaction_date->copy()->locale('id');
-                                $shortDate = match ($dateStr) {
-                                    $todayStr => 'Hari ini',
-                                    $yesterdayStr => 'Kemarin',
-                                    default => $dateObj->translatedFormat('d M Y'),
-                                };
+                            $dateStr = $tx->transaction_date->toDateString();
+                            $dateObj = $tx->transaction_date->copy()->locale('id');
+                            $shortDate = match ($dateStr) {
+                                $todayStr => 'Hari ini',
+                                $yesterdayStr => 'Kemarin',
+                                default => $dateObj->translatedFormat('d M Y'),
+                            };
 
-                                $walletLabel = $isTransfer
-                                    ? ($tx->wallet?->name ?? 'Dompet Dihapus').' ke '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
-                                    : ($tx->wallet?->name ?? 'Dompet Dihapus');
+                            $walletLabel = $isTransfer
+                                ? ($tx->wallet?->name ?? 'Dompet Dihapus').' ke '.($tx->targetWallet?->name ?? 'Dompet Dihapus')
+                                : ($tx->wallet?->name ?? 'Dompet Dihapus');
 
-                                $txPayload = [
+                            return [
+                                'model' => $tx,
+                                'isTransfer' => $isTransfer,
+                                'safeColor' => $safeColor,
+                                'iconName' => $iconName,
+                                'primaryTitle' => $primaryTitle,
+                                'amountPrefix' => $amountPrefix,
+                                'amountColorClass' => $amountColorClass,
+                                'shortDate' => $shortDate,
+                                'walletLabel' => $walletLabel,
+                                'formattedAmount' => RapCashCatalog::formatMoney($tx->amount, $currency),
+                                'payload' => [
                                     'id' => $tx->id,
                                     'type' => $tx->type->value,
                                     'typeLabel' => $tx->type->label(),
@@ -520,62 +530,67 @@
                                     'note' => $tx->note ?? '',
                                     'summaryTitle' => $primaryTitle,
                                     'walletLabel' => $walletLabel,
-                                ];
-                            @endphp
+                                ],
+                            ];
+                        });
+                    @endphp
 
-                            <li class="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-emerald-950/[0.02] sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:hover:bg-white/[0.02]">
+                    <!-- Mobile Stacked List Rows -->
+                    <ul role="list" class="divide-y divide-emerald-950/10 md:hidden dark:divide-white/10">
+                        @foreach ($preparedRecentTransactions as $item)
+                            <li class="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-emerald-950/[0.02] dark:hover:bg-white/[0.02]">
                                 <div class="flex min-w-0 items-center gap-3.5">
                                     <span
                                         class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
-                                        style="background-color: {{ $safeColor }}1A; border-color: {{ $safeColor }}38; color: {{ $safeColor }};"
+                                        style="background-color: {{ $item['safeColor'] }}1A; border-color: {{ $item['safeColor'] }}38; color: {{ $item['safeColor'] }};"
                                     >
-                                        @if ($isTransfer)
+                                        @if ($item['isTransfer'])
                                             <x-nav-icon name="transactions" class="h-5 w-5" />
                                         @else
-                                            <x-financial-icon :name="$iconName" class="h-5 w-5" />
+                                            <x-financial-icon :name="$item['iconName']" class="h-5 w-5" />
                                         @endif
                                     </span>
 
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate text-sm font-semibold text-emerald-950 dark:text-emerald-50">
-                                            {{ $primaryTitle }}
+                                            {{ $item['primaryTitle'] }}
                                         </p>
 
                                         <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-emerald-900/65 dark:text-emerald-200/70">
-                                            <span class="tabular-nums-money">{{ $shortDate }}</span>
+                                            <span class="tabular-nums-money">{{ $item['shortDate'] }}</span>
                                             <span aria-hidden="true">•</span>
-                                            @if (! $isTransfer)
-                                                <span class="font-medium">{{ $tx->category?->name ?? 'Tanpa Kategori' }}</span>
+                                            @if (! $item['isTransfer'])
+                                                <span class="max-w-[140px] truncate font-medium">{{ $item['payload']['categoryName'] }}</span>
                                                 <span aria-hidden="true">•</span>
                                             @endif
-                                            <span class="inline-flex items-center rounded-full bg-emerald-950/[0.05] px-2 py-0.5 text-[11px] font-medium dark:bg-white/[0.07]">
-                                                {{ $walletLabel }}
+                                            <span class="inline-flex max-w-full items-center truncate rounded-full bg-emerald-950/[0.05] px-2 py-0.5 text-[11px] font-medium dark:bg-white/[0.07]">
+                                                {{ $item['walletLabel'] }}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center justify-between gap-3 sm:justify-end">
-                                    <p class="tabular-nums-money font-mono text-sm font-bold sm:text-base {{ $amountColorClass }}">
-                                        <span x-show="!hideBalances">{{ $amountPrefix }}{{ RapCashCatalog::formatMoney($tx->amount, $currency) }}</span>
+                                <div class="flex items-center justify-between gap-3">
+                                    <p class="tabular-nums-money min-w-0 truncate font-mono text-sm font-bold {{ $item['amountColorClass'] }}">
+                                        <span x-show="!hideBalances">{{ $item['amountPrefix'] }}{{ $item['formattedAmount'] }}</span>
                                         <span x-cloak x-show="hideBalances">{{ $currency }} •••••</span>
                                     </p>
 
-                                    <div class="flex items-center gap-1.5">
+                                    <div class="flex shrink-0 items-center gap-1.5">
                                         <button
                                             type="button"
-                                            @click="$dispatch('open-transaction-detail', @js($txPayload))"
-                                            aria-label="Lihat detail transaksi {{ $primaryTitle }}"
-                                            class="tonal-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                            @click="$dispatch('open-transaction-detail', @js($item['payload']))"
+                                            aria-label="Lihat detail transaksi {{ $item['primaryTitle'] }}"
+                                            class="tonal-pill inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3.5 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                         >
                                             Detail
                                         </button>
 
                                         <button
                                             type="button"
-                                            @click="$dispatch('open-transaction-edit', @js($txPayload))"
-                                            aria-label="Ubah transaksi {{ $primaryTitle }}"
-                                            class="tonal-pill inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                            @click="$dispatch('open-transaction-edit', @js($item['payload']))"
+                                            aria-label="Ubah transaksi {{ $item['primaryTitle'] }}"
+                                            class="tonal-pill inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3.5 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
                                         >
                                             Ubah
                                         </button>
@@ -584,6 +599,82 @@
                             </li>
                         @endforeach
                     </ul>
+
+                    <!-- Tablet & Desktop Operational Table -->
+                    <div class="hidden overflow-x-auto md:block">
+                        <table class="w-full border-collapse text-left">
+                            <thead>
+                                <tr class="border-b border-emerald-950/10 bg-emerald-950/[0.02] text-xs font-semibold uppercase tracking-wide text-emerald-900/65 dark:border-white/10 dark:bg-white/[0.02] dark:text-emerald-200/70">
+                                    <th scope="col" class="px-6 py-3">Transaksi</th>
+                                    <th scope="col" class="px-4 py-3">Kategori</th>
+                                    <th scope="col" class="px-4 py-3">Dompet</th>
+                                    <th scope="col" class="px-4 py-3 text-right">Nominal</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-emerald-950/10 text-sm dark:divide-white/10">
+                                @foreach ($preparedRecentTransactions as $item)
+                                    <tr class="transition hover:bg-emerald-950/[0.02] dark:hover:bg-white/[0.02]">
+                                        <td class="px-6 py-3.5">
+                                            <div class="flex min-w-0 items-center gap-3">
+                                                <span
+                                                    class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border"
+                                                    style="background-color: {{ $item['safeColor'] }}1A; border-color: {{ $item['safeColor'] }}38; color: {{ $item['safeColor'] }};"
+                                                >
+                                                    @if ($item['isTransfer'])
+                                                        <x-nav-icon name="transactions" class="h-5 w-5" />
+                                                    @else
+                                                        <x-financial-icon :name="$item['iconName']" class="h-5 w-5" />
+                                                    @endif
+                                                </span>
+                                                <div class="min-w-0">
+                                                    <p class="max-w-[16rem] truncate font-semibold text-emerald-950 dark:text-emerald-50">
+                                                        {{ $item['primaryTitle'] }}
+                                                    </p>
+                                                    <p class="tabular-nums-money text-xs text-emerald-900/65 dark:text-emerald-200/70">
+                                                        {{ $item['shortDate'] }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3.5 text-xs font-medium text-emerald-900/80 dark:text-emerald-100/80">
+                                            {{ $item['isTransfer'] ? 'Transfer' : $item['payload']['categoryName'] }}
+                                        </td>
+                                        <td class="px-4 py-3.5">
+                                            <span class="inline-flex max-w-[13rem] items-center truncate rounded-full bg-emerald-950/[0.05] px-2.5 py-1 text-xs font-medium text-emerald-900/80 dark:bg-white/[0.07] dark:text-emerald-100/85">
+                                                {{ $item['walletLabel'] }}
+                                            </span>
+                                        </td>
+                                        <td class="tabular-nums-money whitespace-nowrap px-4 py-3.5 text-right font-mono font-bold {{ $item['amountColorClass'] }}">
+                                            <span x-show="!hideBalances">{{ $item['amountPrefix'] }}{{ $item['formattedAmount'] }}</span>
+                                            <span x-cloak x-show="hideBalances">{{ $currency }} •••••</span>
+                                        </td>
+                                        <td class="whitespace-nowrap px-6 py-3.5 text-right">
+                                            <div class="inline-flex items-center justify-end gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    @click="$dispatch('open-transaction-detail', @js($item['payload']))"
+                                                    aria-label="Lihat detail transaksi {{ $item['primaryTitle'] }}"
+                                                    class="tonal-pill inline-flex min-h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                                >
+                                                    Detail
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    @click="$dispatch('open-transaction-edit', @js($item['payload']))"
+                                                    aria-label="Ubah transaksi {{ $item['primaryTitle'] }}"
+                                                    class="tonal-pill inline-flex min-h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                                                >
+                                                    Ubah
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 @endif
             </section>
         </div>

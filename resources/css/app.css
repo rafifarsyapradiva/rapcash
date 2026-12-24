@@ -203,8 +203,25 @@
         box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
+    /* Container Query helper for reusable hybrid widgets */
+    .cq-panel {
+        container-type: inline-size;
+    }
+
+    @container (min-width: 28rem) {
+        .cq-donut-layout {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .cq-donut-legend {
+            flex: 1 1 0%;
+            min-width: 0;
+        }
+    }
+
     .glass-input {
-        @apply w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-950/55 shadow-sm transition-[border-color,background-color,box-shadow] duration-150 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-100/55 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
+        @apply min-h-11 w-full rounded-xl border border-emerald-950/15 bg-white px-3.5 py-2.5 text-base sm:text-sm text-emerald-950 placeholder:text-emerald-950/55 shadow-sm transition-[border-color,background-color,box-shadow] duration-150 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/15 dark:bg-emerald-950/55 dark:text-emerald-50 dark:placeholder:text-emerald-100/55 dark:focus:border-emerald-400 dark:focus:bg-emerald-950/80 dark:focus:ring-emerald-400/25;
     }
 
     select.glass-input option {

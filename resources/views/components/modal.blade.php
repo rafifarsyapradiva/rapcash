@@ -53,7 +53,7 @@ $maxWidth = [
     role="dialog"
     aria-modal="true"
     @if($labelledBy) aria-labelledby="{{ $labelledBy }}" @endif
-    class="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain px-3 pb-3 pt-10 sm:items-center sm:px-4 sm:py-6"
+    class="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain px-0 pb-0 pt-10 sm:items-center sm:px-4 sm:py-6"
     style="display: {{ $show ? 'flex' : 'none' }};"
 >
     <div
@@ -72,7 +72,7 @@ $maxWidth = [
 
     <div
         x-show="show"
-        class="relative z-10 w-full glass-card rounded-3xl overflow-hidden shadow-xl transform transition-[opacity,transform] {{ $maxWidth }} sm:mx-auto"
+        class="relative z-10 flex max-h-[90dvh] w-full flex-col overflow-y-auto overscroll-contain glass-card rounded-t-3xl rounded-b-none pb-[env(safe-area-inset-bottom)] shadow-xl transform transition-[opacity,transform] sm:mx-auto sm:max-h-[85dvh] sm:rounded-3xl sm:pb-0 {{ $maxWidth }}"
         x-transition:enter="ease-out duration-200"
         x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
         x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"

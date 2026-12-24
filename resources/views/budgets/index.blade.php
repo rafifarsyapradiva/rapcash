@@ -15,7 +15,7 @@
 <x-app-layout title="Anggaran Bulanan - RapCash">
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h1 class="font-display text-xl font-bold leading-[1.18] tracking-tight text-emerald-950 sm:text-2xl dark:text-emerald-50">
                     Anggaran Bulanan
                 </h1>
@@ -32,7 +32,7 @@
                         <input type="hidden" name="year" value="{{ $year }}">
                         <button
                             type="submit"
-                            class="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-emerald-900 transition-[color,background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-emerald-500/40 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100"
+                            class="glass-pill inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-emerald-900 transition-[color,background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-emerald-500/40 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:text-sm dark:text-emerald-100"
                         >
                             <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                 <rect x="9" y="9" width="11" height="11" rx="2" />
@@ -48,7 +48,7 @@
                     x-data
                     @click="$dispatch('open-budget-create')"
                     @disabled($availableCategories->isEmpty())
-                    class="btn-glass-primary inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform,opacity] duration-150 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-emerald-950"
+                    class="btn-glass-primary inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform,opacity] duration-150 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-emerald-950"
                 >
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
@@ -78,11 +78,11 @@
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
             <!-- Navigasi Periode Bulan & Filter Status -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="glass-surface inline-flex items-center gap-1 rounded-full p-1">
+                <div class="glass-surface inline-flex max-w-full items-center gap-1 rounded-full p-1">
                     <a
                         href="{{ route('budgets.index', ['month' => $prevMonth, 'year' => $prevYear]) }}"
                         aria-label="Bulan sebelumnya ({{ $prevPeriodLabel }})"
-                        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900/80 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:bg-white/10 dark:hover:text-emerald-50"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-emerald-900/80 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-9 sm:w-9 dark:text-emerald-100/80 dark:hover:bg-white/10 dark:hover:text-emerald-50"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -96,7 +96,7 @@
                     <a
                         href="{{ route('budgets.index', ['month' => $nextMonth, 'year' => $nextYear]) }}"
                         aria-label="Bulan berikutnya"
-                        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-emerald-900/80 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:bg-white/10 dark:hover:text-emerald-50"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-emerald-900/80 transition hover:bg-emerald-950/5 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-9 sm:w-9 dark:text-emerald-100/80 dark:hover:bg-white/10 dark:hover:text-emerald-50"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -105,14 +105,14 @@
                 </div>
 
                 @if ($summary['count'] > 0)
-                    <div role="tablist" aria-label="Filter status anggaran" class="glass-surface inline-flex max-w-full flex-wrap items-center gap-1 rounded-full p-1">
+                    <div role="tablist" aria-label="Filter status anggaran" class="glass-surface inline-flex max-w-full flex-wrap items-center gap-1 rounded-3xl p-1 sm:rounded-full">
                         <button
                             type="button"
                             role="tab"
                             :aria-selected="(activeStatus === 'all').toString()"
                             @click="activeStatus = 'all'"
                             :class="activeStatus === 'all' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            class="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
                             Semua ({{ $summary['count'] }})
                         </button>
@@ -123,7 +123,7 @@
                             :aria-selected="(activeStatus === 'attention').toString()"
                             @click="activeStatus = 'attention'"
                             :class="activeStatus === 'attention' ? 'bg-amber-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                            class="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                         >
                             Perlu Perhatian ({{ $attentionCount }})
                         </button>
@@ -134,7 +134,7 @@
                             :aria-selected="(activeStatus === 'safe').toString()"
                             @click="activeStatus = 'safe'"
                             :class="activeStatus === 'safe' ? 'bg-emerald-500 text-white shadow-sm' : 'text-emerald-900/80 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:text-emerald-50'"
-                            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            class="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98] sm:min-h-9 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
                             Aman ({{ $summary['safeCount'] }})
                         </button>
@@ -144,7 +144,7 @@
 
             <!-- Kartu Ringkasan Anggaran -->
             <section aria-label="Ringkasan anggaran {{ $periodLabel }}" class="grid gap-4 sm:grid-cols-3">
-                <article class="glass-card rounded-2xl p-5">
+                <article class="glass-card min-w-0 rounded-2xl p-5">
                     <p class="text-xs font-medium text-emerald-900/75 sm:text-sm dark:text-emerald-100/80">
                         Total Batas Anggaran
                     </p>
@@ -156,7 +156,7 @@
                     </p>
                 </article>
 
-                <article class="glass-card rounded-2xl p-5">
+                <article class="glass-card min-w-0 rounded-2xl p-5">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-xs font-medium text-emerald-900/75 sm:text-sm dark:text-emerald-100/80">
                             Total Terpakai
@@ -167,7 +167,7 @@
                             </span>
                         @endif
                     </div>
-                    <p class="tabular-nums-money mt-2 font-mono text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
+                    <p class="tabular-nums-money mt-2 break-words font-mono text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">
                         {{ RapCashCatalog::formatMoney($summary['totalSpent'], $currency) }}
                     </p>
                     <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-emerald-950/10 dark:bg-white/10" role="progressbar" aria-valuenow="{{ min(100, (int) round($summary['overallPercentage'])) }}" aria-valuemin="0" aria-valuemax="100" aria-label="Total pemakaian anggaran bulan {{ $periodLabel }}">
@@ -178,7 +178,7 @@
                     </div>
                 </article>
 
-                <article class="glass-card rounded-2xl p-5">
+                <article class="glass-card min-w-0 rounded-2xl p-5">
                     <p class="text-xs font-medium text-emerald-900/75 sm:text-sm dark:text-emerald-100/80">
                         {{ $summary['totalRemaining'] >= 0 ? 'Sisa Anggaran' : 'Kelebihan Pengeluaran' }}
                     </p>
@@ -264,7 +264,7 @@
                     </div>
                 </div>
             @else
-                <div class="grid gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4">
                     @foreach ($budgetItems as $item)
                         @php
                             $isWarning = $item['status'] === 'warning';
@@ -297,7 +297,7 @@
                         <article
                             x-show="matchesFilter('{{ $item['status'] }}')"
                             x-transition.opacity.duration.150ms
-                            class="glass-card flex flex-col justify-between rounded-3xl p-5 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 {{ $cardBorderClass }}"
+                            class="glass-card flex min-w-0 flex-col justify-between rounded-3xl p-5 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 {{ $cardBorderClass }}"
                         >
                             <div>
                                 <div class="flex items-start justify-between gap-3">
@@ -375,7 +375,7 @@
                                         type="button"
                                         @click="$dispatch('open-budget-edit', @js($modalPayload))"
                                         aria-label="Ubah batas anggaran {{ $item['categoryName'] }}"
-                                        class="tonal-pill inline-flex h-8 items-center justify-center rounded-full px-3 text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/85 dark:hover:text-emerald-50"
+                                        class="tonal-pill inline-flex min-h-11 items-center justify-center rounded-full px-3.5 text-xs font-semibold text-emerald-900/85 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:min-h-9 sm:px-3 dark:text-emerald-100/85 dark:hover:text-emerald-50"
                                     >
                                         Ubah Batas
                                     </button>
@@ -384,7 +384,7 @@
                                         type="button"
                                         @click="$dispatch('open-budget-delete', @js($modalPayload))"
                                         aria-label="Hapus anggaran {{ $item['categoryName'] }}"
-                                        class="tonal-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                                        class="tonal-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:h-9 sm:w-9 dark:text-rose-400"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />

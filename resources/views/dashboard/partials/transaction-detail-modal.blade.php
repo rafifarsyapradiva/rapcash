@@ -46,7 +46,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'transaction-detail-modal')"
                 aria-label="Tutup detail transaksi"
-                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -85,28 +85,28 @@
 
             <div class="flex items-start justify-between gap-4 py-2.5">
                 <dt class="shrink-0 text-emerald-900/65 dark:text-emerald-200/70">Catatan</dt>
-                <dd class="text-right text-emerald-950/90 dark:text-emerald-100/90" x-text="tx?.note ? tx.note : 'Tidak ada catatan'"></dd>
+                <dd class="min-w-0 break-words text-right text-emerald-950/90 dark:text-emerald-100/90" x-text="tx?.note ? tx.note : 'Tidak ada catatan'"></dd>
             </div>
         </dl>
 
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-2.5">
             <button
                 type="button"
                 @click="deleteTransaction()"
-                class="tonal-pill inline-flex min-h-[40px] items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                class="tonal-pill inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-rose-600 hover:border-rose-500/40 hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:w-auto dark:text-rose-400"
             >
                 Hapus
             </button>
 
-            <div class="flex items-center gap-2">
-                <x-secondary-button @click="$dispatch('close-modal', 'transaction-detail-modal')">
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
+                <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'transaction-detail-modal')">
                     Tutup
                 </x-secondary-button>
 
                 <button
                     type="button"
                     @click="editTransaction()"
-                    class="btn-glass-primary inline-flex min-h-[40px] items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    class="btn-glass-primary inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:w-auto"
                 >
                     Ubah Transaksi
                 </button>

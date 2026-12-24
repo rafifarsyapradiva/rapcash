@@ -32,6 +32,75 @@ class DesignSystemLayoutTest extends TestCase
         $response->assertSee(':aria-pressed="$store.theme.dark.toString()"', false);
     }
 
+    public function test_shells_and_views_enforce_dynamic_viewport_three_tier_navigation_and_no_horizontal_overflow_hacks(): void
+    {
+        $user = User::factory()->create();
+
+        $publicUrls = [
+            url('/'),
+            route('login'),
+            route('register'),
+        ];
+
+        foreach ($publicUrls as $url) {
+            $response = $this->get($url);
+            $response->assertOk();
+            $response->assertSee('min-h-dvh', false);
+            $response->assertSee('overflow-x-clip', false);
+            $response->assertDontSee('min-h-screen', false);
+            $response->assertDontSee('overflow-x-hidden', false);
+        }
+
+        $authUrls = [
+            route('dashboard'),
+            route('transactions.index'),
+            route('wallets.index'),
+            route('categories.index'),
+            route('budgets.index'),
+            route('profile.edit'),
+        ];
+
+        foreach ($authUrls as $url) {
+            $response = $this->actingAs($user)->get($url);
+            $response->assertOk();
+            $response->assertSee('min-h-dvh', false);
+            $response->assertSee('overflow-x-clip', false);
+            $response->assertSee('md:w-20', false);
+            $response->assertSee('lg:w-72', false);
+            $response->assertSee('md:pl-20 lg:pl-72', false);
+            $response->assertSee('pb-28 md:pb-12', false);
+            $response->assertSee('env(safe-area-inset-bottom)', false);
+            $response->assertSee('rounded-t-3xl', false);
+            $response->assertSee('max-h-[90dvh]', false);
+            $response->assertDontSee('min-h-screen', false);
+            $response->assertDontSee('overflow-x-hidden', false);
+        }
+    }
+
+    public function test_operational_lists_render_mobile_stacked_rows_and_desktop_tables_when_populated(): void
+    {
+        $user = User::factory()->create(['currency' => 'IDR']);
+        $wallet = \App\Models\Wallet::factory()->for($user)->create(['name' => 'Tunai', 'balance' => 500000]);
+        $category = \App\Models\Category::factory()->for($user)->expense()->create(['name' => 'Makan']);
+
+        \App\Models\Transaction::factory()->for($user)->expense()->create([
+            'wallet_id' => $wallet->id,
+            'category_id' => $category->id,
+            'amount' => 45000,
+            'transaction_date' => now()->toDateString(),
+            'note' => 'Makan Siang',
+        ]);
+
+        foreach ([route('dashboard'), route('transactions.index')] as $url) {
+            $response = $this->actingAs($user)->get($url);
+            $response->assertOk();
+            $response->assertSee('md:hidden', false);
+            $response->assertSee('hidden overflow-x-auto md:block', false);
+            $response->assertSee('<table class="w-full border-collapse text-left">', false);
+            $response->assertSee('tabular-nums-money', false);
+        }
+    }
+
     public function test_budgets_page_uses_app_shell_and_marks_budget_navigation_active(): void
     {
         $user = User::factory()->create();

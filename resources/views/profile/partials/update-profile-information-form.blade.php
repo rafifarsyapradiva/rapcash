@@ -51,7 +51,7 @@
                     <img
                         :src="previewUrl"
                         alt="{{ $user->name }}"
-                        class="h-20 w-20 rounded-2xl border border-emerald-500/25 object-cover shadow-sm"
+                        class="aspect-square h-20 w-20 rounded-2xl border border-emerald-500/25 object-cover shadow-sm"
                     />
                 </template>
                 <template x-if="!previewUrl">
@@ -61,7 +61,7 @@
                 </template>
             </div>
 
-            <div class="flex-1 space-y-2">
+            <div class="min-w-0 flex-1 space-y-2">
                 <div>
                     <x-input-label for="avatar" value="Foto Profil" />
                     <p class="text-xs text-emerald-900/65 dark:text-emerald-200/70">
@@ -81,7 +81,7 @@
                     />
                     <label
                         for="avatar"
-                        class="tonal-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-emerald-950 hover:border-emerald-500/40 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 dark:text-emerald-50"
+                        class="tonal-pill inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-emerald-950 hover:border-emerald-500/40 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 dark:text-emerald-50"
                     >
                         <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -94,12 +94,12 @@
                         x-cloak
                         x-show="previewUrl"
                         @click="clearAvatar()"
-                        class="inline-flex items-center rounded-full px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
+                        class="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-400"
                     >
                         Hapus Foto
                     </button>
 
-                    <span x-cloak x-show="fileName" x-text="fileName" class="text-xs text-emerald-900/70 dark:text-emerald-200/75"></span>
+                    <span x-cloak x-show="fileName" x-text="fileName" class="max-w-full truncate text-xs text-emerald-900/70 dark:text-emerald-200/75"></span>
                 </div>
 
                 <x-input-error class="mt-1" :messages="$errors->get('avatar')" />
@@ -120,7 +120,7 @@
             <x-input-error class="mt-1.5" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
+                <div class="mt-2 break-words rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
                     <p>
                         Alamat email Anda belum terverifikasi.
                         <button form="send-verification" class="font-semibold underline hover:text-amber-700 dark:hover:text-amber-100">

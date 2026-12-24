@@ -15,7 +15,7 @@
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
     >Hapus Akun</x-danger-button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" labelledBy="delete-account-modal-title" focusable>
+    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" maxWidth="lg" labelledBy="delete-account-modal-title" focusable>
         <form method="post" action="{{ route('profile.destroy') }}" class="p-6 sm:p-8">
             @csrf
             @method('delete')
@@ -42,12 +42,12 @@
                 <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-1.5" />
             </div>
 
-            <div class="mt-6 flex justify-end gap-3">
-                <x-secondary-button x-on:click="$dispatch('close')">
+            <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
+                <x-secondary-button class="w-full sm:w-auto" x-on:click="$dispatch('close')">
                     Batal
                 </x-secondary-button>
 
-                <x-danger-button>
+                <x-danger-button class="w-full sm:w-auto">
                     Hapus Permanen
                 </x-danger-button>
             </div>

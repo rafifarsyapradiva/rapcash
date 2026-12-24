@@ -25,7 +25,7 @@
         class="p-5 sm:p-6"
     >
         <div class="flex items-start justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <h2 id="quick-add-modal-title" class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                     Catat Transaksi Cepat
                 </h2>
@@ -38,7 +38,7 @@
                 type="button"
                 @click="$dispatch('close-modal', 'quick-add-transaction')"
                 aria-label="Tutup modal catat transaksi"
-                class="tonal-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
+                class="tonal-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900/75 hover:border-emerald-500/40 hover:text-emerald-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-50"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -72,14 +72,14 @@
                 <input type="hidden" name="redirect_to" value="{{ request()->getRequestUri() }}">
 
                 <!-- Type Switcher -->
-                <div role="tablist" aria-label="Tipe transaksi" class="grid grid-cols-3 gap-1.5 rounded-full border border-emerald-950/10 bg-emerald-950/[0.04] p-1 dark:border-white/10 dark:bg-white/[0.04]">
+                <div role="tablist" aria-label="Tipe transaksi" class="grid grid-cols-3 gap-1 rounded-full border border-emerald-950/10 bg-emerald-950/[0.04] p-1 dark:border-white/10 dark:bg-white/[0.04]">
                     <button
                         type="button"
                         role="tab"
                         :aria-selected="(type === 'expense').toString()"
                         @click="setType('expense')"
                         :class="type === 'expense' ? 'bg-rose-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                        class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
                         Pengeluaran
                     </button>
@@ -90,7 +90,7 @@
                         :aria-selected="(type === 'income').toString()"
                         @click="setType('income')"
                         :class="type === 'income' ? 'bg-emerald-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         Pemasukan
                     </button>
@@ -101,7 +101,7 @@
                         :aria-selected="(type === 'transfer').toString()"
                         @click="setType('transfer')"
                         :class="type === 'transfer' ? 'bg-sky-500 text-white font-semibold shadow-sm' : 'text-emerald-900/75 hover:text-emerald-950 dark:text-emerald-100/75 dark:hover:text-emerald-50'"
-                        class="min-h-[38px] rounded-full px-3 py-1.5 text-xs transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                        class="min-h-11 min-w-0 truncate rounded-full px-2 py-1.5 text-xs transition sm:min-h-[38px] sm:px-3 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                     >
                         Transfer
                     </button>
@@ -144,7 +144,7 @@
                             <button
                                 type="button"
                                 @click="addQuickAmount({{ $preset }})"
-                                class="tonal-pill rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100/80 dark:hover:text-emerald-300"
+                                class="tonal-pill min-h-11 rounded-full px-3 py-1 font-mono text-xs font-semibold text-emerald-900/80 hover:border-emerald-500/40 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:min-h-8 sm:px-2.5 dark:text-emerald-100/80 dark:hover:text-emerald-300"
                             >
                                 +{{ $label }}
                             </button>
@@ -178,8 +178,8 @@
                             Transfer membutuhkan minimal 2 dompet. Tambahkan dompet lain di menu Dompet terlebih dahulu.
                         </div>
                     @else
-                        <div class="grid gap-2.5 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-                            <div>
+                        <div class="grid grid-cols-1 gap-2.5 md:grid-cols-[1fr_auto_1fr] md:items-end">
+                            <div class="min-w-0">
                                 <x-input-label for="quick_add_source_wallet" value="Dompet Asal" />
                                 <select id="quick_add_source_wallet" name="wallet_id" :disabled="type !== 'transfer'" x-model="walletId" class="glass-input mt-1">
                                     @foreach ($walletsPayload as $wallet)
@@ -195,7 +195,7 @@
                                     type="button"
                                     @click="swapWallets()"
                                     aria-label="Tukar dompet asal dan tujuan"
-                                    class="tonal-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-sky-600 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
+                                    class="tonal-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-sky-600 hover:border-sky-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
                                 >
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
@@ -203,7 +203,7 @@
                                 </button>
                             </div>
 
-                            <div>
+                            <div class="min-w-0">
                                 <x-input-label for="quick_add_target_wallet" value="Dompet Tujuan" />
                                 <select id="quick_add_target_wallet" name="target_wallet_id" :disabled="type !== 'transfer'" x-model="targetWalletId" class="glass-input mt-1">
                                     @foreach ($walletsPayload as $wallet)
@@ -237,7 +237,7 @@
                         @endif
                     </div>
 
-                    <div class="mt-1.5 grid max-h-40 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3">
+                    <div class="mt-1.5 grid max-h-40 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
                         @foreach ($categoriesPayload as $category)
                             <button
                                 type="button"
@@ -247,7 +247,7 @@
                                 :class="categoryId === '{{ $category['id'] }}'
                                     ? 'border-emerald-500 bg-emerald-500/15 text-emerald-950 ring-1 ring-emerald-500/35 dark:text-emerald-50'
                                     : 'border-emerald-950/10 bg-white/60 text-emerald-900/80 hover:border-emerald-500/35 dark:border-white/10 dark:bg-emerald-950/40 dark:text-emerald-100/80'"
-                                class="flex min-h-[42px] items-center gap-2 rounded-2xl border px-2.5 py-2 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                class="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl border px-2 py-1.5 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 <span
                                     class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl"
@@ -255,7 +255,7 @@
                                 >
                                     <x-financial-icon :name="$category['icon']" class="h-4 w-4" />
                                 </span>
-                                <span class="truncate">{{ $category['name'] }}</span>
+                                <span class="min-w-0 leading-tight break-words">{{ $category['name'] }}</span>
                             </button>
                         @endforeach
                     </div>
@@ -264,16 +264,16 @@
                 </div>
 
                 <!-- Date & Note -->
-                <div class="grid gap-3 sm:grid-cols-2">
-                    <div>
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    <div class="min-w-0">
                         <div class="flex items-center justify-between gap-2">
                             <x-input-label for="quick_add_date" value="Tanggal" />
                             <div class="flex items-center gap-1.5">
-                                <button type="button" @click="setDateOffset(0)" class="rounded text-[11px] font-semibold text-emerald-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300">
+                                <button type="button" @click="setDateOffset(0)" class="rounded px-1 py-0.5 text-[11px] font-semibold text-emerald-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300">
                                     Hari ini
                                 </button>
                                 <span class="text-emerald-900/40 dark:text-white/25" aria-hidden="true">•</span>
-                                <button type="button" @click="setDateOffset(-1)" class="rounded text-[11px] font-semibold text-emerald-900/80 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200/80">
+                                <button type="button" @click="setDateOffset(-1)" class="rounded px-1 py-0.5 text-[11px] font-semibold text-emerald-900/80 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-200/80">
                                     Kemarin
                                 </button>
                             </div>
@@ -289,7 +289,7 @@
                         <x-input-error :messages="$storeErrors->get('transaction_date')" class="mt-1" />
                     </div>
 
-                    <div>
+                    <div class="min-w-0">
                         <x-input-label for="quick_add_note" value="Catatan (Opsional)" />
                         <input
                             id="quick_add_note"
@@ -304,8 +304,8 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-                    <x-secondary-button @click="$dispatch('close-modal', 'quick-add-transaction')">
+                <div class="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
+                    <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'quick-add-transaction')">
                         Batal
                     </x-secondary-button>
 
@@ -317,7 +317,7 @@
                             'btn-glass-primary focus-visible:ring-emerald-500': type === 'income',
                             'bg-sky-600 hover:bg-sky-500 focus-visible:ring-sky-500': type === 'transfer',
                         }"
-                        class="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-emerald-950"
+                        class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:focus-visible:ring-offset-emerald-950"
                     >
                         <span x-text="type === 'transfer' ? 'Simpan Transfer' : (type === 'income' ? 'Simpan Pemasukan' : 'Simpan Pengeluaran')"></span>
                     </button>

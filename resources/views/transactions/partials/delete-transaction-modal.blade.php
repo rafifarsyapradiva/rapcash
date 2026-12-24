@@ -26,9 +26,9 @@
             Hapus Transaksi Ini?
         </h2>
 
-        <div class="mt-3 border-y border-emerald-950/10 py-3 dark:border-white/10">
-            <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-50" x-text="summaryTitle"></p>
-            <p class="mt-0.5 text-xs text-emerald-900/70 dark:text-emerald-200/70" x-text="walletLabel"></p>
+        <div class="mt-3 min-w-0 border-y border-emerald-950/10 py-3 dark:border-white/10">
+            <p class="break-words text-sm font-semibold text-emerald-950 dark:text-emerald-50" x-text="summaryTitle"></p>
+            <p class="mt-0.5 break-words text-xs text-emerald-900/70 dark:text-emerald-200/70" x-text="walletLabel"></p>
             <p class="tabular-nums-money mt-1.5 font-mono text-sm font-bold text-emerald-950 dark:text-emerald-50" x-text="formattedAmount"></p>
         </div>
 
@@ -36,12 +36,12 @@
             Menghapus transaksi ini akan mengembalikan saldo dompet terkait secara otomatis dan tindakan ini tidak dapat dibatalkan.
         </p>
 
-        <div class="mt-6 flex justify-end gap-2.5">
-            <x-secondary-button @click="$dispatch('close-modal', 'delete-transaction-modal')">
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-2.5">
+            <x-secondary-button class="w-full sm:w-auto" @click="$dispatch('close-modal', 'delete-transaction-modal')">
                 Batal
             </x-secondary-button>
 
-            <x-danger-button>
+            <x-danger-button class="w-full sm:w-auto">
                 Hapus Transaksi
             </x-danger-button>
         </div>

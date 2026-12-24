@@ -12,11 +12,11 @@
         <x-theme-init />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="app-canvas min-h-screen">
-        <div class="mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
-            <header class="flex items-center justify-between">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
-                    <x-application-logo class="h-10 w-10 rounded-xl shadow-emerald-soft" />
+    <body class="app-canvas min-h-dvh overflow-x-clip">
+        <div class="mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
+            <header class="flex items-center justify-between gap-3">
+                <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                    <x-application-logo class="h-10 w-10 shrink-0 rounded-xl shadow-emerald-soft" />
                     <span class="font-display text-lg font-bold text-emerald-950 dark:text-emerald-50">
                         RapCash
                     </span>
@@ -29,7 +29,7 @@
                     :aria-pressed="$store.theme.dark.toString()"
                     :aria-label="$store.theme.dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                     :title="$store.theme.dark ? 'Mode Terang' : 'Mode Gelap'"
-                    class="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:border-emerald-500/40 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
+                    class="glass-pill inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-900 transition-[border-color,transform] duration-150 hover:border-emerald-500/40 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-100"
                 >
                     <svg x-show="!$store.theme.dark" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
